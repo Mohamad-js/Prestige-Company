@@ -1,26 +1,26 @@
 'use client'
-import { useEffect, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {AccordionOS} from "@/components/accordionos";
+import { DestinationCard } from "@/components/ui/destination-card";
+import { NotchedProjectCard } from "@/components/ui/notched-project-card";
 import { NumberTicker } from "@/components/velora/number-ticker";
 
 
 export default function Home() {
-   const [courseOffset, setCourseOffset] = useState(0);
-   const [recyclingCourse, setRecyclingCourse] = useState(null);
-   const [recycleStarted, setRecycleStarted] = useState(false);
-   const [isCourseFanPaused, setIsCourseFanPaused] = useState(false);
+   const courseTrackRef = useRef(null);
+   const courseNudgeTimerRef = useRef(null);
 
    const courseData = [
       {
          name: 'اکسنت',
          href: '/sub_skills/accent',
          title: 'آموزش لهجه های انگلیسی در سطح نیتیو',
-         image: '/pics/courses/Accent.png',
+         image: '/pics/courses/Accent.webp',
          alt: 'English Accent Course Image',
-         backgroundClass: 'bg-[#d0b3ff]',
+         themeColor: '267 72% 34%',
          content: [
             'آموزش لهجه های American و British',
             'تمرین های ساده اما تخصصی برای تسلط بر روی آوای هر لهجه',
@@ -32,9 +32,9 @@ export default function Home() {
          name: 'نتفلیکس',
          href: '/sub_skills/netflix',
          title: 'تقویت مهارت شنیداری با فیلم و سریال',
-         image: '/pics/courses/Netflix.png',
+         image: '/pics/courses/Netflix.webp',
          alt: 'English Netflix Course Image',
-         backgroundClass: 'bg-[#75cfff]',
+         themeColor: '195 82% 30%',
          content: [
             'آموزش اختصاصی تکنیک های شنیداری مهم',
             'آموزش و تمرین تکنیک Shadowing برای تلفظ و لهجه بهتر',
@@ -46,9 +46,9 @@ export default function Home() {
          name: 'استریت',
          href: '/sub_skills/netflix',
          title: 'تقویت مکالمه و محاوره ی طبیعی انگلیسی',
-         image: '/pics/courses/Street.png',
+         image: '/pics/courses/Street.webp',
          alt: 'English Street Course Image',
-         backgroundClass: 'bg-[#fff891]',
+         themeColor: '43 84% 33%',
          content: [
             'طبیعی سازی مکالمه با آموزش و تمرین فرمول های Collocations',
             'آموزش اصطلاحات روزمره و کاربردی در محاوره ی انگلیسی',
@@ -60,9 +60,9 @@ export default function Home() {
          name: 'رنگاهنگ',
          href: '/kids/rangahang',
          title: 'آموزش زبان انگلیسی به کودکان با رنگ و آهنگ',
-         image: '/pics/courses/Rangahang.png',
+         image: '/pics/courses/Rangahang.webp',
          alt: 'English Rangahang Course Image',
-         backgroundClass: 'bg-[#7af5ca]',
+         themeColor: '158 72% 27%',
          content: [
             'آموزش زبان با استفاده از آهنگ، نقاشی و بازی های مختلف',
             'تنوع در مدت زمان جلسات براساس علاقه کودک شنا: ۳۰، ۴۵ و ۶۰ دقیقه',
@@ -74,9 +74,9 @@ export default function Home() {
          name: 'بحث آزاد',
          href: '/sub_skills/free-discussion',
          title: 'کلاس های ویژه ی مکالمه و بحث آزاد',
-         image: '/pics/courses/FreeDiscussion.png',
+         image: '/pics/courses/FreeDiscussion.webp',
          alt: 'English Free Discussion Course Image',
-         backgroundClass: 'bg-[#ffa69e]',
+         themeColor: '7 72% 38%',
          content: [
             'آموزش و تمرین ریز مهارت های مکالمه به زبان انگلیسی',
             'استفاده از تسک های بسیار متنوع برای مکالمه',
@@ -86,31 +86,79 @@ export default function Home() {
       },
    ]
 
+   const examCourses = [
+      {
+         name: 'دوره ی آیلتس',
+         image: '/pics/exams/ielts-wordmark-uniform.webp',
+         imageAlt: 'نشان IELTS',
+         accent: '#d62f43',
+         description: 'آمادگی مهارت‌محور برای بخش‌های اصلی آزمون آیلتس.',
+         tags: ['گروهی و خصوصی', 'آکادمیک', 'جنرال', 'Speaking', 'Writing']
+      },
+      {
+         name: 'دوره ی تافل',
+         image: '/pics/exams/toefl-wordmark-uniform.webp',
+         imageAlt: 'نشان TOEFL',
+         accent: '#1676ca',
+         description: 'تمرین مهارت‌های زبان انگلیسی برای آمادگی آزمون تافل.',
+         tags: ['خصوصی و نیمه خصوصی', 'iBT', 'Reading', 'Listening', 'Speaking']
+      },
+      {
+         name: 'دوره ی پیرسون PTE',
+         image: '/pics/exams/pte-charcoal-uniform.webp',
+         imageAlt: 'نشان PTE',
+         accent: '#111827',
+         description: 'آمادگی برای آزمون کامپیوتری پیرسون با تمرین هدفمند.',
+         tags: ['خصوصی و نیمه خصوصی', 'کامپیوتری', 'Speaking', 'Writing', 'آزمون آزمایشی']
+      },
+      {
+         name: 'دوره ی توئیک',
+         image: '/pics/exams/toeic-wordmark-uniform.webp',
+         imageAlt: 'نشان TOEIC',
+         accent: '#1676ca',
+         description: 'تمرین زبان انگلیسی کاربردی برای آمادگی آزمون توئیک.',
+         tags: ['خصوصی و نیمه خصوصی', 'Listening', 'Reading', 'Speaking', 'Writing']
+      },
+      {
+         name: 'دوره ی SAT',
+         image: '/pics/exams/sat-wordmark-uniform.webp',
+         imageAlt: 'نشان SAT',
+         accent: '#1676ca',
+         description: 'آمادگی برای بخش‌های ریاضی و خواندن و نوشتن آزمون SAT.',
+         tags: ['خصوصی و نیمه خصوصی', 'Digital SAT', 'ریاضی', 'خواندن و نوشتن', 'آزمون آزمایشی']
+      },
+      {
+         name: 'دوره ی IGCSE',
+         image: '/pics/exams/igcse-teal-uniform.webp',
+         imageAlt: 'نشان IGCSE',
+         accent: '#13838d',
+         description: 'آمادگی موضوع‌محور برای درس‌ها و آزمون‌های IGCSE.',
+         tags: ['خصوصی و نیمه خصوصی', 'ریاضی', 'زبان انگلیسی', 'علوم', 'آزمون آزمایشی']
+      },
+      {
+         name: 'دوره ی دولینگو',
+         image: '/pics/exams/duolingo-green-uniform.webp',
+         imageAlt: 'نشان Duolingo',
+         accent: '#398500',
+         description: 'تمرین مهارت‌های زبان برای آمادگی آزمون آنلاین دولینگو.',
+         tags: ['خصوصی و نیمه خصوصی', 'آنلاین', 'Speaking', 'Writing', 'تمرین زمان‌دار']
+      },
+      {
+         name: 'دوره ی ACT',
+         image: '/pics/exams/act-slate-uniform.webp',
+         imageAlt: 'نشان ACT',
+         accent: '#2e3746',
+         description: 'آمادگی برای بخش‌های اصلی آزمون ACT با تمرین هدفمند.',
+         tags: ['خصوصی و نیمه خصوصی', 'English', 'Math', 'Reading', 'Science']
+      },
+   ];
+
    const stats = [
-      { value: 187, title: "زبان آموز" },
+      { value: 248, title: "زبان آموز" },
       { value: 7, title: "کشور" },
       { value: 12, title: "سال تجربه" },
       { value: 84, title: "دوره آموزشی" },
    ];
-
-   useEffect(() => {
-      if (isCourseFanPaused) return;
-
-      const interval = window.setInterval(() => {
-         const exitingIndex = (courseOffset + 3) % courseData.length;
-         setRecyclingCourse(courseData[exitingIndex].name);
-         setRecycleStarted(false);
-         setCourseOffset((offset) => (offset + 1) % courseData.length);
-
-         window.requestAnimationFrame(() => setRecycleStarted(true));
-         window.setTimeout(() => {
-            setRecyclingCourse(null);
-            setRecycleStarted(false);
-         }, 750);
-      }, 5000);
-
-      return () => window.clearInterval(interval);
-   }, [courseOffset, isCourseFanPaused]);
 
    const renderStatCard = (stat) => (
       <div
@@ -122,10 +170,50 @@ export default function Home() {
       </div>
    );
 
-   const goToCourse = (index) => {
-      setRecyclingCourse(null);
-      setRecycleStarted(false);
-      setCourseOffset(index);
+   const nudgeCourses = (direction) => {
+      const track = courseTrackRef.current;
+      const animation = track?.getAnimations().find((item) => item.animationName === "special-course-move-right");
+      const firstCard = track?.querySelector(".destination-card");
+      const firstGroup = track?.querySelector(".special-course-group");
+
+      if (!track || !firstCard || !firstGroup) return;
+
+      const gap = Number.parseFloat(window.getComputedStyle(firstGroup).columnGap) || 0;
+      const stepDistance = firstCard.getBoundingClientRect().width + gap;
+      if (!animation) {
+         track.parentElement?.scrollBy({ left: direction * stepDistance, behavior: "smooth" });
+         return;
+      }
+
+      const duration = animation.effect?.getTiming().duration;
+      if (typeof duration !== "number") return;
+
+      const groupWidth = firstGroup.getBoundingClientRect().width;
+      if (!groupWidth) return;
+
+      const step = stepDistance / groupWidth * duration;
+      const rawCurrentTime = Number(animation.currentTime) || 0;
+      let startTime = ((rawCurrentTime % duration) + duration) % duration;
+      let targetTime = startTime + (direction > 0 ? -step : step);
+
+      if (targetTime < 0) {
+         startTime += duration;
+         targetTime += duration;
+      } else if (targetTime >= duration) {
+         startTime -= duration;
+         targetTime -= duration;
+      }
+
+      animation.pause();
+      animation.currentTime = startTime;
+      animation.playbackRate = (targetTime - startTime) / 450;
+      animation.play();
+
+      window.clearTimeout(courseNudgeTimerRef.current);
+      courseNudgeTimerRef.current = window.setTimeout(() => {
+         animation.playbackRate = 1;
+         animation.play();
+      }, 450);
    };
 
    return (
@@ -150,302 +238,63 @@ export default function Home() {
             </section>
 
 
-            <div id="special-courses" className="z-2 mt-30 w-full min-h-dvh flex flex-col justify-start items-end py-4 px-4 sm:px-10">
+            <div id="special-courses" className="z-2 mt-30 w-full min-h-dvh flex flex-col justify-start items-end py-4 px-4">
                <div className="w-full text-black text-2xl text-center font-(family-name:--vazirt)">
                   دوره های خاص ما
                </div>
 
-               <div className="special-course-fan" dir="ltr">
-                  {courseData.map((course, index) => {
-                     const slot = (index - courseOffset + 2 + courseData.length) % courseData.length;
-                     const fanPosition = [
-                        { x: '-145%', y: '34px', rotate: '-16deg', depth: '40px' },
-                        { x: '-72%', y: '10px', rotate: '-8deg', depth: '120px' },
-                        { x: '0%', y: '-8px', rotate: '0deg', depth: '220px' },
-                        { x: '72%', y: '10px', rotate: '8deg', depth: '120px' },
-                        { x: '145%', y: '34px', rotate: '16deg', depth: '40px' },
-                     ][slot];
-                     const isEntering = recyclingCourse === course.name && !recycleStarted;
-
-                     return (
-                        <Link
-                           href={course.href}
-                           key={course.name}
-                           className={`special-course-card group${isEntering ? ' is-entering' : ''}`}
-                           style={{ '--fan-x': fanPosition.x, '--fan-y': fanPosition.y, '--fan-rotate': fanPosition.rotate, '--fan-depth': fanPosition.depth, '--card-order': [0, 2, 4, 2, 0][slot] }}
-                           dir="rtl"
-                           onMouseEnter={() => setIsCourseFanPaused(true)}
-                           onMouseLeave={() => setIsCourseFanPaused(false)}
-                           onFocus={() => setIsCourseFanPaused(true)}
-                           onBlur={() => setIsCourseFanPaused(false)}
-                        >
-                           <Image
-                              className="special-course-card-image"
-                              src={`${course.image}?v=2`}
-                              alt={course.alt}
-                              fill
-                              sizes="(max-width: 640px) 70vw, 275px"
-                              unoptimized
-                           />
-                           <div className="special-course-card-dim" />
-                           <div className="special-course-card-shine" />
-                           <div className="special-course-card-copy font-(family-name:--vazirt)">
-                              <h3 className="font-(family-name:--motevasel) text-4xl sm:text-5xl">{course.name}</h3>
-                              <p className="mt-2 text-sm sm:text-base leading-7 text-white/90">{course.title}</p>
-                           </div>
-                        </Link>
-                     );
-                  })}
-               </div>
-               <div className="special-course-controls" dir="ltr" aria-label="کنترل اسلایدر دوره ها">
-                  <button type="button" className="special-course-arrow" onClick={() => goToCourse((courseOffset - 1 + courseData.length) % courseData.length)} aria-label="دوره ی قبلی">
-                     <ChevronLeft aria-hidden="true" />
-                  </button>
-                  <div className="special-course-dots" role="group" aria-label="انتخاب دوره">
-                     {courseData.map((course, index) => (
-                        <button
-                           key={course.name}
-                           type="button"
-                           className={`special-course-dot${courseOffset === index ? ' is-active' : ''}`}
-                           onClick={() => goToCourse(index)}
-                           aria-label={`نمایش دوره ی ${course.name}`}
-                           aria-current={courseOffset === index ? 'true' : undefined}
-                        />
+               <div className="special-course-marquee" role="region" aria-label="دوره های ویژه">
+                  <span className="special-course-edge-shadow special-course-edge-shadow-left" aria-hidden="true" />
+                  <span className="special-course-edge-shadow special-course-edge-shadow-right" aria-hidden="true" />
+                  <div className="special-course-track" ref={courseTrackRef}>
+                     {[false, true].map((decorative) => (
+                        <div className="special-course-group" key={String(decorative)} aria-hidden={decorative || undefined}>
+                           {courseData.map((course) => (
+                              <DestinationCard
+                                 key={course.name}
+                                 imageUrl={course.image}
+                                 title={course.name}
+                                 description={course.title}
+                                 href={course.href}
+                                 themeColor={course.themeColor}
+                                 decorative={decorative}
+                              />
+                           ))}
+                        </div>
                      ))}
                   </div>
-                  <button type="button" className="special-course-arrow" onClick={() => goToCourse((courseOffset + 1) % courseData.length)} aria-label="دوره ی بعدی">
-                     <ChevronRight aria-hidden="true" />
-                  </button>
-               </div>
-            </div>
-         </div>
-
-         <div className="w-full h-fit flex flex-wrap justify-evenly gap-5 font-(family-name:--vazirt)">
-            <div className="w-full text-black py-3 rounded-3xl bg-white tracking-widest text-2xl text-center">دوره های آمادگی برای آزمون های بین المللی</div>
-
-            <div className='w-full flex flex-col gap-10'>
-               <div className='w-full flex justify-between items-center gap-10'>
-                  <div className="relative bg-white/90 border shadow-sm flex-1 flex flex-col justify-between items-start gap-5 text-center rounded-3xl transition ease-out p-5 hover:scale-105 hover:shadow-xl hover:bg-white" dir='rtl'>
-                     <div className='w-full p-5 bg-red-500 flex items-center justify-center rounded-xl'>
-                        <div className='relative w-full h-50'>
-                           <Image
-                              className='object-contain'
-                              src='/pics/exams/IELTS-.webp'
-                              alt='IELTS logo'
-                              fill
-                           />
-                        </div>
-                     </div>
-
-                     <div className='text-black text-xl font-semibold'>دوره ی آیلتس</div>
-
-                     <div className='w-full flex flex-col items-start text-sm'>
-                        <div className='text-gray-700'>- گروهی و خصوصی</div>
-                        <div className='text-gray-700'>- فوکس: ۲۴ و ۱۸ ماهه</div>
-                        <div className='text-gray-700'>- فشرده: ۱۲ و ۶ ماهه</div>
-                        <div className='text-gray-700'>- میکرو: تقویت تک مهارت</div>
-                        <div className='text-gray-700'>- تستینگ: شبیه سازی آزمون</div>
-                     </div>
-
-                     <div className='w-full flex justify-end items-center'>
-                        <button className='w-full p-3 cursor-pointer rounded-xl border transition-all border-black/30 text-xs hover:bg-black/5 active:scale-95'>اطلاعات بیشتر</button>
-                     </div>
-                  </div>
-
-                  <div className="relative bg-white/90 border shadow-sm flex-1 flex flex-col justify-between items-start gap-5 text-center rounded-3xl transition ease-out p-5 hover:scale-105 hover:shadow-xl hover:bg-white" dir='rtl'>
-                     <div className='w-full p-5 bg-blue-500 flex items-center justify-center rounded-xl'>
-                        <div className='relative w-full h-50'>
-                           <Image
-                              className='object-contain'
-                              src='/pics/exams/TOEFL.webp'
-                              alt='TOEFL logo'
-                              fill
-                           />
-                        </div>
-                     </div>
-
-                     <div className='text-black text-xl font-semibold'>دوره ی تافل</div>
-
-                     <div className='w-full flex flex-col items-start text-sm'>
-                        <div className='text-gray-700'>- خصوصی و نیمه خصوصی</div>
-                        <div className='text-gray-700'>- فوکس: ۲۴ و ۱۸ ماهه</div>
-                        <div className='text-gray-700'>- فشرده: ۱۲ و ۶ ماهه</div>
-                        <div className='text-gray-700'>- میکرو: تقویت تک مهارت</div>
-                        <div className='text-gray-700'>- تستینگ: شبیه سازی آزمون</div>
-                     </div>
-
-                     <div className='w-full flex justify-end items-center'>
-                        <button className='w-full p-3 cursor-pointer rounded-xl border transition-all border-black/30 text-xs hover:bg-black/5 active:scale-95'>اطلاعات بیشتر</button>
-                     </div>
-                  </div>
-
-                  <div className="relative bg-white/90 border shadow-sm flex-1 flex flex-col justify-between items-start gap-5 text-center rounded-3xl transition ease-out p-5 hover:scale-105 hover:shadow-xl hover:bg-white" dir='rtl'>
-                     <div className='w-full p-5 bg-black/10 flex items-center justify-center rounded-xl'>
-                        <div className='relative w-full h-50'>
-                           <Image
-                              className='object-contain'
-                              src='/pics/exams/PTE.webp'
-                              alt='TOEFL logo'
-                              fill
-                           />
-                        </div>
-                     </div>
-
-                     <div className='text-black text-xl font-semibold'>دوره ی پیرسون PTE</div>
-
-                     <div className='w-full flex flex-col items-start text-sm'>
-                        <div className='text-gray-700'>- خصوصی و نیمه خصوصی</div>
-                        <div className='text-gray-700'>- فوکس: ۲۴ و ۱۸ ماهه</div>
-                        <div className='text-gray-700'>- فشرده: ۱۲ و ۶ ماهه</div>
-                        <div className='text-gray-700'>- میکرو: تقویت تک مهارت</div>
-                        <div className='text-gray-700'>- تستینگ: شبیه سازی آزمون</div>
-                     </div>
-
-                     <div className='w-full flex justify-end items-center'>
-                        <button className='w-full p-3 cursor-pointer rounded-xl border transition-all border-black/30 text-xs hover:bg-black/5 active:scale-95'>اطلاعات بیشتر</button>
-                     </div>
-                  </div>
-
-                  <div className="relative bg-white/90 border shadow-sm flex-1 flex flex-col justify-between items-start gap-5 text-center rounded-3xl transition ease-out p-5 hover:scale-105 hover:shadow-xl hover:bg-white" dir='rtl'>
-                     <div className='w-full p-5 bg-blue-500 flex items-center justify-center rounded-xl'>
-                        <div className='relative w-full h-50'>
-                           <Image
-                              className='object-contain'
-                              src='/pics/exams/TOEIC.webp'
-                              alt='TOEFL logo'
-                              fill
-                           />
-                        </div>
-                     </div>
-
-                     <div className='text-black text-xl font-semibold'>دوره ی توئیک</div>
-
-                     <div className='w-full flex flex-col items-start text-sm'>
-                        <div className='text-gray-700'>- خصوصی و نیمه خصوصی</div>
-                        <div className='text-gray-700'>- فوکس: ۲۴ و ۱۸ ماهه</div>
-                        <div className='text-gray-700'>- فشرده: ۱۲ و ۶ ماهه</div>
-                        <div className='text-gray-700'>- میکرو: تقویت تک مهارت</div>
-                        <div className='text-gray-700'>- تستینگ: شبیه سازی آزمون</div>
-                     </div>
-
-                     <div className='w-full flex justify-end items-center'>
-                        <button className='w-full p-3 cursor-pointer rounded-xl border transition-all border-black/30 text-xs hover:bg-black/5 active:scale-95'>اطلاعات بیشتر</button>
-                     </div>
-                  </div>
-               </div>
-
-               <div className='w-full flex justify-between items-center gap-10'>
-                  <div className="relative bg-white/90 border shadow-sm flex-1 flex flex-col justify-between items-start gap-5 text-center rounded-3xl transition ease-out p-5 hover:scale-105 hover:shadow-xl hover:bg-white" dir='rtl'>
-                     <div className='w-full p-5 bg-blue-500 flex items-center justify-center rounded-xl'>
-                        <div className='relative w-full h-50'>
-                           <Image
-                              className='object-contain'
-                              src='/pics/exams/sat-exam.webp'
-                              alt='TOEFL logo'
-                              fill
-                           />
-                        </div>
-                     </div>
-
-                     <div className='text-black text-xl font-semibold'>دوره ی SAT</div>
-
-                     <div className='w-full flex flex-col items-start text-sm'>
-                        <div className='text-gray-700'>- خصوصی و نیمه خصوصی</div>
-                        <div className='text-gray-700'>- فوکس: ۲۴ و ۱۸ ماهه</div>
-                        <div className='text-gray-700'>- فشرده: ۱۲ و ۶ ماهه</div>
-                        <div className='text-gray-700'>- میکرو: تقویت تک مهارت</div>
-                        <div className='text-gray-700'>- تستینگ: شبیه سازی آزمون</div>
-                     </div>
-
-                     <div className='w-full flex justify-end items-center'>
-                        <button className='w-full p-3 cursor-pointer rounded-xl border transition-all border-black/30 text-xs hover:bg-black/5 active:scale-95'>اطلاعات بیشتر</button>
-                     </div>
-                  </div>
-
-                  <div className="relative bg-white/90 border shadow-sm flex-1 flex flex-col justify-between items-start gap-5 text-center rounded-3xl transition ease-out p-5 hover:scale-105 hover:shadow-xl hover:bg-white" dir='rtl'>
-                     <div className='w-full p-5 bg-[#69C6CE] flex items-center justify-center rounded-xl'>
-                        <div className='relative w-full h-50'>
-                           <Image
-                              className='object-contain'
-                              src='/pics/exams/IGCSE.webp'
-                              alt='IGSCE logo'
-                              fill
-                           />
-                        </div>
-                     </div>
-
-                     <div className='text-black text-xl font-semibold'>دوره ی IGCSE</div>
-
-                     <div className='w-full flex flex-col items-start text-sm'>
-                        <div className='text-gray-700'>- خصوصی و نیمه خصوصی</div>
-                        <div className='text-gray-700'>- فوکس: ۲۴ و ۱۸ ماهه</div>
-                        <div className='text-gray-700'>- فشرده: ۱۲ و ۶ ماهه</div>
-                        <div className='text-gray-700'>- میکرو: تقویت تک مهارت</div>
-                        <div className='text-gray-700'>- تستینگ: شبیه سازی آزمون</div>
-                     </div>
-
-                     <div className='w-full flex justify-end items-center'>
-                        <button className='w-full p-3 cursor-pointer rounded-xl border transition-all border-black/30 text-xs hover:bg-black/5 active:scale-95'>اطلاعات بیشتر</button>
-                     </div>
-                  </div>
-
-                  <div className="relative bg-white/90 border shadow-sm flex-1 flex flex-col justify-between items-start gap-5 text-center rounded-3xl transition ease-out p-5 hover:scale-105 hover:shadow-xl hover:bg-white" dir='rtl'>
-                     <div className='w-full p-5 flex bg-[#8EE000] items-center justify-center rounded-xl'>
-                        <div className='relative w-full h-50'>
-                           <Image
-                              className='object-contain'
-                              src='/pics/exams/Duolingo.webp'
-                              alt='TOEFL logo'
-                              fill
-                           />
-                        </div>
-                     </div>
-
-                     <div className='text-black text-xl font-semibold'>دوره ی دولینگو</div>
-
-                     <div className='w-full flex flex-col items-start text-sm'>
-                        <div className='text-gray-700'>- خصوصی و نیمه خصوصی</div>
-                        <div className='text-gray-700'>- فوکس: ۲۴ و ۱۸ ماهه</div>
-                        <div className='text-gray-700'>- فشرده: ۱۲ و ۶ ماهه</div>
-                        <div className='text-gray-700'>- میکرو: تقویت تک مهارت</div>
-                        <div className='text-gray-700'>- تستینگ: شبیه سازی آزمون</div>
-                     </div>
-
-                     <div className='w-full flex justify-end items-center'>
-                        <button className='w-full p-3 cursor-pointer rounded-xl border transition-all border-black/30 text-xs hover:bg-black/5 active:scale-95'>اطلاعات بیشتر</button>
-                     </div>
-                  </div>
-
-                  <div className="relative bg-white/90 border shadow-sm flex-1 flex flex-col justify-between items-start gap-5 text-center rounded-3xl transition ease-out p-5 hover:scale-105 hover:shadow-xl hover:bg-white" dir='rtl'>
-                     <div className='w-full p-5 bg-black/20 flex items-center justify-center rounded-xl'>
-                        <div className='relative w-full h-50'>
-                           <Image
-                              className='object-contain'
-                              src='/pics/exams/ACT.webp'
-                              alt='IGSCE logo'
-                              fill
-                           />
-                        </div>
-                     </div>
-
-                     <div className='text-black text-xl font-semibold'>دوره ی ACT</div>
-
-                     <div className='w-full flex flex-col items-start text-sm'>
-                        <div className='text-gray-700'>- خصوصی و نیمه خصوصی</div>
-                        <div className='text-gray-700'>- فوکس: ۲۴ و ۱۸ ماهه</div>
-                        <div className='text-gray-700'>- فشرده: ۱۲ و ۶ ماهه</div>
-                        <div className='text-gray-700'>- میکرو: تقویت تک مهارت</div>
-                        <div className='text-gray-700'>- تستینگ: شبیه سازی آزمون</div>
-                     </div>
-
-                     <div className='w-full flex justify-end items-center'>
-                        <button className='w-full p-3 cursor-pointer rounded-xl border transition-all border-black/30 text-xs hover:bg-black/5 active:scale-95'>اطلاعات بیشتر</button>
-                     </div>
+                  <div className="special-course-controls" dir="ltr" aria-label="کنترل دوره های ویژه">
+                     <button type="button" className="special-course-arrow" onClick={() => nudgeCourses(-1)} aria-label="دوره ی قبلی">
+                        <ChevronLeft aria-hidden="true" />
+                     </button>
+                     <button type="button" className="special-course-arrow" onClick={() => nudgeCourses(1)} aria-label="دوره ی بعدی">
+                        <ChevronRight aria-hidden="true" />
+                     </button>
                   </div>
                </div>
             </div>
          </div>
 
+         <section id="exam-courses" className="exam-courses-section" dir="rtl">
+            <h2 className="exam-courses-heading">دوره های آمادگی برای آزمون های بین المللی</h2>
+            <div className="exam-courses-grid">
+               {
+                  examCourses.map((exam) => (
+                     <NotchedProjectCard
+                        key={exam.name}
+                        title={exam.name}
+                        description={exam.description}
+                        image={exam.image}
+                        imageAlt={exam.imageAlt}
+                        badge="آمادگی آزمون"
+                        tags={exam.tags}
+                        accent={exam.accent}
+                        surface="#fff"
+                     />
+                  )
+               )}
+            </div>
+         </section>
 
          <div className="z-2 pl-10 w-2/3 min-h-dvh flex justify-start items-center content-center flex-wrap gap-5 font-(family-name:--vazirb)">
             <div className="w-full text-white tracking-widest text-2xl text-center font-(family-name:--vazirt)">زبان های ما</div>
@@ -610,7 +459,7 @@ export default function Home() {
                   </div>
                   <div className="relative bottom-0 mb-5 tracking-widest z-1 text-xl font-light text-white font-(family-name:--motevasel)" dir='rtl'>موسسه زبان های خارجی غزل</div>
                </div>
-               <div className="w-full absolute left-0 bottom-0 text-center text-xs mb-2 text-white font-(family-name:--vazirt)">تمامی حقوق برای آموزشگاه زبان های خارجی غزل محفوظ است</div>
+               <div className="w-full absolute left-0 bottom-0 text-center text-xs mb-2 text-white/50 font-(family-name:--vazirt)">تمامی حقوق برای آموزشگاه زبان های خارجی غزل محفوظ است</div>
 
             </div>
 

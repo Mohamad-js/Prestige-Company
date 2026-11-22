@@ -106,7 +106,7 @@ const DEFAULT_ITEMS = [
     badge: "01",
     claim:
       "کلاس های آمادگی برای تمامی آزمون های بین المللی",
-    image: "/pics/slider/exam.png",
+    image: "/pics/slider/examsBanner.webp",
     alt: "Exam Preparation Courses Image",
   },
   {
@@ -116,7 +116,7 @@ const DEFAULT_ITEMS = [
     badge: "02",
     claim:
       "کلاس های آموزش زبان ویژه ی سفرهای تفریحی و کاری",
-    image: "/pics/slider/trip.png",
+    image: "/pics/slider/tripBanner.webp",
     alt: "Job Language Courses Image",
   },
   {
@@ -126,7 +126,7 @@ const DEFAULT_ITEMS = [
     badge: "03",
     claim:
       "دوره های آموزش زبان ویژه ی آمادگی برای مهاجرت",
-    image: "/pics/slider/emigration.png",
+    image: "/pics/slider/emigrationBanner.webp",
     alt: "Trip & Emigration Courses Image",
   },
   {
@@ -136,7 +136,7 @@ const DEFAULT_ITEMS = [
     badge: "04",
     claim:
       "کلاس های گروهی و خصوصی برای نوجوانان و بزرگسالان",
-    image: "/pics/slider/language.png",
+    image: "/pics/slider/languageBanners.webp",
     alt: "Language Variety Image",
   },
   {
@@ -146,7 +146,7 @@ const DEFAULT_ITEMS = [
     badge: "05",
     claim:
       "دوره های تربیت مدرس و آموزش روانشناسی آموزش",
-    image: "/pics/slider/ttc.jpg",
+    image: "/pics/slider/ttcBanners.webp",
     alt: "TTC Course Image",
   },
 ];
