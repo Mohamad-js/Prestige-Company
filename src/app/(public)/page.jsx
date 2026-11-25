@@ -4,14 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import {AccordionOS} from "@/components/accordionos";
-import { DestinationCard } from "@/components/ui/destination-card";
-import { NotchedProjectCard } from "@/components/ui/notched-project-card";
+import { DestinationCard } from "@/components/destination-card";
+import { NotchedProjectCard } from "@/components/notched-project-card";
 import { NumberTicker } from "@/components/velora/number-ticker";
+import Timeline from "@/components/ui/timeline";
 
 
 export default function Home() {
    const courseTrackRef = useRef(null);
    const courseNudgeTimerRef = useRef(null);
+   const courseDragRef = useRef(null);
+   const suppressCourseClickRef = useRef(false);
 
    const courseData = [
       {
@@ -89,66 +92,82 @@ export default function Home() {
    const examCourses = [
       {
          name: 'دوره ی آیلتس',
-         image: '/pics/exams/ielts-wordmark-uniform.webp',
+         badge: '',
+         image: '/pics/exams/ielts.webp',
          imageAlt: 'نشان IELTS',
-         accent: '#d62f43',
-         description: 'آمادگی مهارت‌محور برای بخش‌های اصلی آزمون آیلتس.',
-         tags: ['گروهی و خصوصی', 'آکادمیک', 'جنرال', 'Speaking', 'Writing']
+         backgroundImage: '/pics/exams/1.webp',
+         accent: '#8c00ff',
+         description: 'کلاس های ویژه آمادگی آزمون',
+         tags: ['گروهی', 'خصوصی', 'آکادمیک', 'جنرال', 'ماک تست', 'منتور شخصی']
       },
       {
          name: 'دوره ی تافل',
-         image: '/pics/exams/toefl-wordmark-uniform.webp',
+         badge: 'نسخه جدید',
+         image: '/pics/exams/toefl.webp',
          imageAlt: 'نشان TOEFL',
-         accent: '#1676ca',
-         description: 'تمرین مهارت‌های زبان انگلیسی برای آمادگی آزمون تافل.',
-         tags: ['خصوصی و نیمه خصوصی', 'iBT', 'Reading', 'Listening', 'Speaking']
+         backgroundImage: '/pics/exams/2.webp',
+         accent: '#8c00ff',
+         description: 'کلاس های ویژه آمادگی آزمون',
+         tags: ['خصوصی', 'منتور شخصی', 'ماک تست', 'iBT', 'PBT']
       },
       {
          name: 'دوره ی پیرسون PTE',
-         image: '/pics/exams/pte-charcoal-uniform.webp',
+         badge: 'نسخه جدید',
+         image: '/pics/exams/pte.webp',
          imageAlt: 'نشان PTE',
-         accent: '#111827',
-         description: 'آمادگی برای آزمون کامپیوتری پیرسون با تمرین هدفمند.',
-         tags: ['خصوصی و نیمه خصوصی', 'کامپیوتری', 'Speaking', 'Writing', 'آزمون آزمایشی']
+         backgroundImage: '/pics/exams/3.webp',
+         accent: '#8c00ff',
+         description: 'کلاس های ویژه آمادگی آزمون',
+         tags: ['خصوصی', 'ماک تست', 'منتور شخصی', 'Academic', 'UK VI', 'Core', 'Home']
       },
       {
          name: 'دوره ی توئیک',
-         image: '/pics/exams/toeic-wordmark-uniform.webp',
+         badge: 'نسخه جدید',
+         image: '/pics/exams/toeic.webp',
          imageAlt: 'نشان TOEIC',
-         accent: '#1676ca',
-         description: 'تمرین زبان انگلیسی کاربردی برای آمادگی آزمون توئیک.',
-         tags: ['خصوصی و نیمه خصوصی', 'Listening', 'Reading', 'Speaking', 'Writing']
+         backgroundImage: '/pics/exams/4.webp',
+         accent: '#8c00ff',
+         description: 'کلاس های ویژه آمادگی آزمون',
+         tags: ['خصوصی', 'منتور شخصی', 'ماک تست', 'توئیک بریج', 'چهار مهارت']
       },
       {
          name: 'دوره ی SAT',
-         image: '/pics/exams/sat-wordmark-uniform.webp',
+         badge: '',
+         image: '/pics/exams/sat.webp',
          imageAlt: 'نشان SAT',
-         accent: '#1676ca',
-         description: 'آمادگی برای بخش‌های ریاضی و خواندن و نوشتن آزمون SAT.',
-         tags: ['خصوصی و نیمه خصوصی', 'Digital SAT', 'ریاضی', 'خواندن و نوشتن', 'آزمون آزمایشی']
+         backgroundImage: '/pics/exams/5.webp',
+         accent: '#8c00ff',
+         description: 'کلاس های ویژه آمادگی آزمون',
+         tags: ['خصوصی', 'منتور شخصی', 'ماک تست', 'Digital SAT']
       },
       {
          name: 'دوره ی IGCSE',
-         image: '/pics/exams/igcse-teal-uniform.webp',
+         badge: '',
+         image: '/pics/exams/igcse.webp',
          imageAlt: 'نشان IGCSE',
-         accent: '#13838d',
-         description: 'آمادگی موضوع‌محور برای درس‌ها و آزمون‌های IGCSE.',
-         tags: ['خصوصی و نیمه خصوصی', 'ریاضی', 'زبان انگلیسی', 'علوم', 'آزمون آزمایشی']
+         backgroundImage: '/pics/exams/6.webp',
+         accent: '#8c00ff',
+         description: 'کلاس های ویژه آمادگی آزمون',
+         tags: ['خصوصی', 'منتور شخصی', 'ماک تست', 'Cambridge', 'Edexcel']
       },
       {
          name: 'دوره ی دولینگو',
-         image: '/pics/exams/duolingo-green-uniform.webp',
+         badge: 'نسخه جدید',
+         image: '/pics/exams/duolingo.webp',
          imageAlt: 'نشان Duolingo',
-         accent: '#398500',
-         description: 'تمرین مهارت‌های زبان برای آمادگی آزمون آنلاین دولینگو.',
-         tags: ['خصوصی و نیمه خصوصی', 'آنلاین', 'Speaking', 'Writing', 'تمرین زمان‌دار']
+         backgroundImage: '/pics/exams/7.webp',
+         accent: '#8c00ff',
+         description: 'کلاس های ویژه آمادگی آزمون',
+         tags: ['خصوصی', 'نیمه خصوصی', 'منتور شخصی', 'ماک تست']
       },
       {
          name: 'دوره ی ACT',
-         image: '/pics/exams/act-slate-uniform.webp',
+         badge: 'نسخه جدید',
+         image: '/pics/exams/act.webp',
          imageAlt: 'نشان ACT',
-         accent: '#2e3746',
-         description: 'آمادگی برای بخش‌های اصلی آزمون ACT با تمرین هدفمند.',
+         backgroundImage: '/pics/exams/8.webp',
+         accent: '#8c00ff',
+         description: 'کلاس های ویژه آمادگی آزمون',
          tags: ['خصوصی و نیمه خصوصی', 'English', 'Math', 'Reading', 'Science']
       },
    ];
@@ -173,7 +192,7 @@ export default function Home() {
    const nudgeCourses = (direction) => {
       const track = courseTrackRef.current;
       const animation = track?.getAnimations().find((item) => item.animationName === "special-course-move-right");
-      const firstCard = track?.querySelector(".destination-card");
+      const firstCard = track?.querySelector(".destination-card-item");
       const firstGroup = track?.querySelector(".special-course-group");
 
       if (!track || !firstCard || !firstGroup) return;
@@ -216,8 +235,79 @@ export default function Home() {
       }, 450);
    };
 
+   const handleCoursePointerDown = (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+
+      const track = courseTrackRef.current;
+      const captureTarget = event.target.closest?.(".destination-card-item");
+      const animation = track?.getAnimations().find((item) => item.animationName === "special-course-move-right");
+      const firstGroup = track?.querySelector(".special-course-group");
+      const duration = animation?.effect?.getTiming().duration;
+      const groupWidth = firstGroup?.getBoundingClientRect().width;
+
+      if (!track || !captureTarget || !animation || typeof duration !== "number" || !groupWidth) return;
+
+      window.clearTimeout(courseNudgeTimerRef.current);
+      animation.pause();
+      animation.playbackRate = 1;
+      const currentTime = Number(animation.currentTime) || 0;
+
+      courseDragRef.current = {
+         pointerId: event.pointerId,
+         startX: event.clientX,
+         startTime: ((currentTime % duration) + duration) % duration,
+         duration,
+         groupWidth,
+         animation,
+         captureTarget,
+         moved: false,
+      };
+      captureTarget.setPointerCapture(event.pointerId);
+   };
+
+   const handleCoursePointerMove = (event) => {
+      const drag = courseDragRef.current;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+
+      const deltaX = event.clientX - drag.startX;
+      if (Math.abs(deltaX) > 4) drag.moved = true;
+      if (!drag.moved) return;
+
+      event.preventDefault();
+      const timeOffset = (deltaX / drag.groupWidth) * drag.duration;
+      const rawTime = drag.startTime + timeOffset;
+      drag.animation.currentTime = ((rawTime % drag.duration) + drag.duration) % drag.duration;
+   };
+
+   const finishCourseDrag = (event) => {
+      const drag = courseDragRef.current;
+      if (!drag || drag.pointerId !== event.pointerId) return;
+
+      courseDragRef.current = null;
+      drag.animation.playbackRate = 1;
+      drag.animation.play();
+
+      if (drag.moved) {
+         suppressCourseClickRef.current = true;
+         window.setTimeout(() => {
+            suppressCourseClickRef.current = false;
+         }, 0);
+      }
+
+      if (drag.captureTarget.hasPointerCapture(event.pointerId)) {
+         drag.captureTarget.releasePointerCapture(event.pointerId);
+      }
+   };
+
+   const handleCourseClickCapture = (event) => {
+      if (!suppressCourseClickRef.current) return;
+      event.preventDefault();
+      event.stopPropagation();
+      suppressCourseClickRef.current = false;
+   };
+
    return (
-      <div className="min-w-full min-h-dvh flex flex-col items-center justify-center overflow-hidden">
+      <div className="min-w-full min-h-dvh flex flex-col items-center justify-center overflow-x-clip">
          <div className="relative w-full min-h-dvh flex flex-col justify-center items-center z-2">
 
             <div className="relative w-full h-svh min-h-svh overflow-hidden flex flex-col justify-start items-center">
@@ -243,10 +333,19 @@ export default function Home() {
                   دوره های خاص ما
                </div>
 
-               <div className="special-course-marquee" role="region" aria-label="دوره های ویژه">
+               <div className="special-course-marquee [&:has(.destination-card-item:hover)_.destination-card-item:not(:hover)]:[filter:brightness(.72)]" role="region" aria-label="دوره های ویژه">
                   <span className="special-course-edge-shadow special-course-edge-shadow-left" aria-hidden="true" />
                   <span className="special-course-edge-shadow special-course-edge-shadow-right" aria-hidden="true" />
-                  <div className="special-course-track" ref={courseTrackRef}>
+                  <div
+                     className="special-course-track"
+                     ref={courseTrackRef}
+                     onPointerDown={handleCoursePointerDown}
+                     onPointerMove={handleCoursePointerMove}
+                     onPointerUp={finishCourseDrag}
+                     onPointerCancel={finishCourseDrag}
+                     onClickCapture={handleCourseClickCapture}
+                     onDragStart={(event) => event.preventDefault()}
+                  >
                      {[false, true].map((decorative) => (
                         <div className="special-course-group" key={String(decorative)} aria-hidden={decorative || undefined}>
                            {courseData.map((course) => (
@@ -286,7 +385,8 @@ export default function Home() {
                         description={exam.description}
                         image={exam.image}
                         imageAlt={exam.imageAlt}
-                        badge="آمادگی آزمون"
+                        backgroundImage={exam.backgroundImage}
+                        badge={exam.badge}
                         tags={exam.tags}
                         accent={exam.accent}
                         surface="#fff"
@@ -295,6 +395,8 @@ export default function Home() {
                )}
             </div>
          </section>
+
+         <Timeline />
 
          <div className="z-2 pl-10 w-2/3 min-h-dvh flex justify-start items-center content-center flex-wrap gap-5 font-(family-name:--vazirb)">
             <div className="w-full text-white tracking-widest text-2xl text-center font-(family-name:--vazirt)">زبان های ما</div>

@@ -257,18 +257,18 @@ export function AccordionOS({
   }, [activeIndex, handleNext, handlePrev, items.length, onItemChange]);
 
   const linkedSlide = items[activeIndex ?? 0] || items[0];
+  const isFullscreen = className.split(/\s+/).includes("accordion-os-fullscreen");
 
   return (
     <div
       dir="rtl"
-      className={`accordion-os-root ${className}`}
+      className={`accordion-os-tw-root mx-auto box-border max-w-full select-none font-sans [perspective:1200px] [container-type:inline-size] [overflow-anchor:none] ${className}`}
       style={{
         width: typeof containerWidth === "number" ? `${containerWidth}px` : containerWidth,
         height: typeof containerHeight === "number" ? `${containerHeight}px` : containerHeight,
-        maxWidth: "100%",
       }}>
       <motion.div
-        className="accordion-os-card"
+        className={`accordion-os-tw-card relative flex w-full flex-row items-stretch justify-between overflow-hidden rounded-[36px] bg-[#f6f6f8] p-6 [box-sizing:border-box] ${isFullscreen ? "!h-[83.333svh] min-h-[83.333svh] flex-none [contain:size_layout] [overflow-anchor:none] rounded-none p-0" : "@max-[640px]:!h-auto @max-[640px]:min-h-[100dvh] @max-[640px]:flex-col @max-[640px]:justify-start @max-[640px]:rounded-3xl @max-[640px]:p-[14px] @max-[420px]:rounded-[20px] @max-[420px]:p-[10px]"}`}
         style={{
           height: typeof containerHeight === "number" ? `${containerHeight}px` : containerHeight,
         }}
@@ -276,10 +276,10 @@ export function AccordionOS({
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
         {/* Persistent Pre-Decoded Instant GPU Layers */}
-        <div className="accordion-os-visual-wrapper">
+        <div className="accordion-os-tw-visual-wrapper pointer-events-none absolute inset-0 z-[1] h-full w-full">
           {/* Static Default Image */}
           <motion.div
-            className="accordion-os-image-layer"
+            className="accordion-os-tw-image-layer absolute inset-0 h-full w-full [will-change:opacity,transform]"
             initial={false}
             animate={{
               opacity: activeIndex === null ? 1 : 0,
@@ -291,7 +291,7 @@ export function AccordionOS({
             <img
               src={staticImage}
               alt="Handmade ceramic vessels on a studio shelf"
-              className="accordion-os-image"
+              className={`accordion-os-tw-image block h-full w-full rounded-[36px] object-cover object-center ${isFullscreen ? "rounded-none" : "@max-[640px]:rounded-3xl @max-[420px]:rounded-[20px]"}`}
               loading="eager"
               decoding="async" />
           </motion.div>
@@ -302,7 +302,7 @@ export function AccordionOS({
             return (
               <motion.div
                 key={item.id ?? idx}
-                className="accordion-os-image-layer"
+                className="accordion-os-tw-image-layer absolute inset-0 h-full w-full [will-change:opacity,transform]"
                 initial={false}
                 animate={{
                   opacity: isActive ? 1 : 0,
@@ -314,7 +314,7 @@ export function AccordionOS({
                 <img
                   src={item.image}
                   alt={item.alt || item.title}
-                  className="accordion-os-image"
+                  className={`accordion-os-tw-image block h-full w-full rounded-[36px] object-cover object-center ${isFullscreen ? "rounded-none" : "@max-[640px]:rounded-3xl @max-[420px]:rounded-[20px]"}`}
                   loading="eager"
                   decoding="async" />
               </motion.div>
@@ -324,21 +324,21 @@ export function AccordionOS({
           {linkedSlide && (
             <a
               href={linkedSlide.href || "#special-courses"}
-              className="accordion-os-image-link"
+              className="accordion-os-tw-image-link absolute inset-0 z-[5] cursor-pointer pointer-events-auto focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[3px]"
               aria-label={`${linkedSlide.title}${linkedSlide.claim ? `. ${linkedSlide.claim}` : ""}`}
             >
               <span className="sr-only">{linkedSlide.title}{linkedSlide.claim ? `: ${linkedSlide.claim}` : ""}</span>
             </a>
           )}
 
-          <button type="button" className="accordion-os-side-arrow accordion-os-side-arrow-left" onClick={handlePrev} aria-label="Previous slide">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+          <button type="button" className="accordion-os-tw-side-arrow absolute top-1/2 z-[7] grid size-11 [transform:translateY(-50%)] place-items-center rounded-full border border-[rgba(255,255,255,.7)] bg-[rgba(0,0,0,.25)] p-0 text-white pointer-events-auto cursor-pointer [transition:background-color_180ms_ease,transform_180ms_ease] hover:bg-[rgba(0,0,0,.5)] hover:[transform:translateY(-50%)_scale(1.06)] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[3px] left-12" onClick={handlePrev} aria-label="Previous slide">
+            <svg className="size-[22px] fill-none stroke-current [stroke-width:2] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
           </button>
-          <button type="button" className="accordion-os-side-arrow accordion-os-side-arrow-right" onClick={handleNext} aria-label="Next slide">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+          <button type="button" className="accordion-os-tw-side-arrow absolute top-1/2 z-[7] grid size-11 [transform:translateY(-50%)] place-items-center rounded-full border border-[rgba(255,255,255,.7)] bg-[rgba(0,0,0,.25)] p-0 text-white pointer-events-auto cursor-pointer [transition:background-color_180ms_ease,transform_180ms_ease] hover:bg-[rgba(0,0,0,.5)] hover:[transform:translateY(-50%)_scale(1.06)] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[3px] right-12" onClick={handleNext} aria-label="Next slide">
+            <svg className="size-[22px] fill-none stroke-current [stroke-width:2] [stroke-linecap:round] [stroke-linejoin:round]" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
           </button>
 
-          <div className="accordion-os-slide-dots" role="group" aria-label="Choose slide">
+          <div className="accordion-os-tw-slide-dots pointer-events-auto absolute bottom-[18px] left-1/2 flex [transform:translateX(-50%)] items-center justify-center gap-2 z-[12]" role="group" aria-label="Choose slide">
             {items.map((item, index) => (
               <button
                 key={item.id ?? index}
@@ -350,14 +350,14 @@ export function AccordionOS({
                   setActiveIndex(index);
                   onItemChange?.(index);
                 }}
-                className={`accordion-os-slide-dot${activeIndex === index ? " accordion-os-slide-dot-active" : ""}`}
+                className={`accordion-os-tw-slide-dot size-[7px] cursor-pointer rounded-full border-0 bg-[rgba(255,255,255,.55)] p-0 pointer-events-auto [transition:background-color_180ms_ease,transform_180ms_ease] hover:scale-[1.2] focus-visible:outline-2 focus-visible:outline-white focus-visible:outline-offset-[3px] ${activeIndex === index ? "bg-white" : ""}`}
               />
             ))}
           </div>
 
           {overlayText && (
             <div
-              className="accordion-os-overlay-text"
+              className={`accordion-os-tw-overlay-text pointer-events-auto absolute left-1/2 top-1/2 z-[5] flex [transform:translate(-50%,-50%)] flex-col items-center gap-0.5 [--brand-from:#fff] [--brand-via:#fff] [--brand-to:#fff] ${isFullscreen ? "w-[min(72vw,520px)] @max-[640px]:w-[min(72vw,520px)]" : "w-[min(64vw,760px)] @max-[640px]:w-[min(72vw,520px)]"}`}
               onPointerEnter={() => setIsBrandHovered(true)}
               onPointerLeave={() => setIsBrandHovered(false)}
               onPointerMove={(event) => {
@@ -380,6 +380,9 @@ export function AccordionOS({
 
         </div>
       </motion.div>
+
+
+
       {/* Embedded Component Styles */}
       <style
         dangerouslySetInnerHTML={{ __html: `

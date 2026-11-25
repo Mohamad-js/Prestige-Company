@@ -88,151 +88,6 @@
   gap: 72px 24px;
 }
 
-.notched-project-card {
-  min-width: 0;
-  cursor: pointer;
-  border: 1px solid color-mix(in srgb, var(--card-accent) 22%, white);
-  border-radius: 28px;
-  background: var(--card-surface, #fff);
-  padding: 16px;
-  color: #111827;
-  transition: border-color 300ms ease, box-shadow 300ms ease;
-}
-
-.notched-project-card:hover {
-  border-color: color-mix(in srgb, var(--card-accent) 42%, white);
-  box-shadow: 0 8px 24px color-mix(in srgb, var(--card-accent) 10%, transparent);
-}
-
-.notched-project-card-cover {
-  position: relative;
-  aspect-ratio: 4 / 3;
-  overflow: visible;
-}
-
-.notched-project-card-image-frame {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  border-radius: 28px;
-  clip-path: inset(0 round 28px);
-  background: var(--exam-image-background);
-}
-
-.notched-project-card-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 22px;
-  object-fit: contain;
-  transition: transform 500ms ease;
-}
-
-.notched-project-card:hover .notched-project-card-image { transform: scale(1.12); }
-
-.notched-project-card-badge {
-  position: absolute;
-  z-index: 1;
-  top: 14px;
-  left: 50%;
-  transform: translateX(-50%);
-  border: 1px solid rgba(255, 255, 255, .45);
-  border-radius: 999px;
-  background: rgba(15, 23, 42, .42);
-  padding: 5px 12px;
-  color: white;
-  font-family: var(--vazirb);
-  font-size: 11px;
-  white-space: nowrap;
-  backdrop-filter: blur(10px);
-}
-
-.notched-project-card-cut {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  width: 78px;
-  height: 78px;
-  border-top-left-radius: 50px;
-  background: var(--card-surface);
-}
-
-.notched-project-card-fillet {
-  position: absolute;
-  width: 28px;
-  height: 28px;
-  background: radial-gradient(circle at top left, transparent 27px, var(--card-surface) 28px);
-}
-
-.notched-project-card-fillet-top { right: 0; bottom: 78px; }
-.notched-project-card-fillet-side { right: 78px; bottom: 0; }
-
-.notched-project-card-arrow {
-  position: absolute;
-  right: 0;
-  bottom: 0;
-  display: grid;
-  width: 58px;
-  height: 58px;
-  place-items: center;
-  border-radius: 999px;
-  background: #f1f5f9;
-  color: #334155;
-  transition: transform 300ms ease, filter 300ms ease, background-color 300ms ease, color 300ms ease;
-}
-
-.notched-project-card:hover .notched-project-card-arrow {
-  transform: scale(1.08);
-  background: var(--card-accent);
-  color: white;
-}
-
-.notched-project-card-title {
-  margin: 15px 0 0;
-  color: #111827;
-  font-family: var(--vazirb);
-  font-size: clamp(19px, 1.8vw, 24px);
-  line-height: 1.4;
-}
-
-.notched-project-card-description {
-  margin: 7px 0 0;
-  color: #475569;
-  font-family: var(--vazirt);
-  font-size: 13px;
-  line-height: 1.8;
-}
-
-.notched-project-card-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
-  margin: 13px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.notched-project-card-tags li {
-  border-radius: 8px;
-  background: #f1f5f9;
-  padding: 5px 9px;
-  color: #475569;
-  font-family: var(--vazirb);
-  font-size: 10px;
-  transition: background-color 250ms ease, color 250ms ease;
-}
-
-.notched-project-card-tags li:hover {
-  background: var(--card-accent);
-  color: #fff;
-}
-
-.notched-project-card:hover .notched-project-card-tags li {
-  background: var(--card-accent);
-  color: #fff;
-}
-
 @media (min-width: 640px) {
   .exam-courses-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -257,7 +112,7 @@
   bottom: -28px;
   width: clamp(68px, 9vw, 110px);
   content: "";
-  pointer-events: none;
+  pointer-events: auto;
   background: #fff;
 }
 
@@ -325,9 +180,10 @@
   width: max-content;
   animation: special-course-move-right 38s linear infinite;
   will-change: transform;
+  touch-action: pan-y;
 }
 
-.special-course-track:hover,
+.special-course-track:has(.destination-card-item:hover),
 .special-course-track:focus-within {
   animation-play-state: paused;
 }
@@ -338,106 +194,6 @@
   align-items: center;
   gap: 28px;
   padding: 0 14px;
-}
-
-.destination-card {
-  position: relative;
-  display: block;
-  flex: 0 0 clamp(220px, 20vw, 290px);
-  width: clamp(220px, 20vw, 290px);
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, .7);
-  border-radius: 18px;
-  background: #101827;
-  color: white;
-  text-decoration: none;
-  box-shadow: 0 9px 18px rgba(15, 23, 42, .16), 0 0 20px -14px hsl(var(--theme-color) / .52);
-  transition: transform 500ms cubic-bezier(.2,.8,.2,1), box-shadow 500ms ease, filter 400ms ease;
-  isolation: isolate;
-}
-
-.destination-card:hover,
-.destination-card:focus-visible {
-  z-index: 2;
-  transform: scale(1.055) translateY(-8px);
-  box-shadow: 0 14px 26px rgba(15, 23, 42, .2), 0 0 34px -14px hsl(var(--theme-color) / .68);
-}
-
-.special-course-marquee:has(.destination-card:hover) .destination-card:not(:hover) {
-  filter: brightness(.72);
-}
-
-.destination-card:focus-visible { outline: 3px solid hsl(var(--theme-color)); outline-offset: 4px; }
-
-.destination-card-image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 700ms cubic-bezier(.2,.8,.2,1), filter 500ms ease;
-}
-
-.destination-card:hover .destination-card-image,
-.destination-card:focus-visible .destination-card-image { transform: scale(1.1); filter: saturate(1.12); }
-
-.destination-card-gradient {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(to top, hsl(var(--theme-color) / .96), hsl(var(--theme-color) / .62) 34%, rgba(4, 10, 22, .08) 72%, transparent);
-}
-
-.destination-card-content {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: clamp(15px, 1.6vw, 21px);
-  color: white;
-  text-shadow: 0 2px 12px rgba(0, 0, 0, .28);
-}
-
-.destination-card-eyebrow {
-  align-self: flex-start;
-  margin-bottom: 10px;
-  border: 1px solid rgba(15, 23, 42, .14);
-  border-radius: 999px;
-  background: white;
-  padding: 4px 9px;
-  font-size: 11px;
-  font-weight: 600;
-  font-family: var(--vazirb);
-  color: #111827;
-  text-shadow: none;
-}
-
-.destination-card-title { font-size: clamp(23px, 2.2vw, 30px); font-weight: 800; line-height: 1.25; }
-.destination-card-description { min-height: 32px; margin-top: 7px; color: rgba(255, 255, 255, .92); font-family: var(--vazirb); font-size: 13px; line-height: 1.65; }
-
-.destination-card-cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 10px;
-  border: 1px solid hsl(var(--theme-color) / .55);
-  border-radius: 12px;
-  background: hsl(var(--theme-color) / .28);
-  padding: 10px 12px;
-  font-size: 13px;
-  font-weight: 700;
-  font-family: var(--vazirb);
-  backdrop-filter: blur(12px);
-  transition: background-color 300ms ease, border-color 300ms ease;
-}
-
-.destination-card:hover .destination-card-cta,
-.destination-card:focus-visible .destination-card-cta {
-  border-color: rgba(255, 255, 255, .55);
-  background: hsl(var(--theme-color) / .5);
 }
 
 .special-course-controls {
@@ -498,14 +254,12 @@
 @media (max-width: 640px) {
   .special-course-marquee { padding: 32px 0 42px; }
   .special-course-group { gap: 18px; padding: 0 9px; }
-  .destination-card { flex-basis: min(68vw, 260px); width: min(68vw, 260px); }
   .special-course-track { animation-duration: 32s; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .special-course-marquee { overflow-x: auto; scrollbar-width: thin; }
   .special-course-track { animation: none; }
-  .destination-card, .destination-card-image { transition: none; }
 }
 
 
