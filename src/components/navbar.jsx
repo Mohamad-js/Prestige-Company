@@ -36,7 +36,7 @@ const navItems = [
             {url: '/languages/chinese', fa: 'چینی', en: 'Chinese'},
             {url: '/languages/korean', fa: 'کره ای', en: 'Korean'},
             {url: '/languages/japanese', fa: 'ژاپنی', en: 'Japanese'},
-            {url: '/languages/arabic', fa: 'عربی', en: 'Arabic'},
+            {url: '/languages/arabic', fa: 'نروژی', en: 'Norwegian'},
          ],
 
          general: [
@@ -155,7 +155,7 @@ const navItems = [
             {url: '/teachers/chinese', fa: 'استاد چینی', en: 'Chinese', icon: false, textIcon:'CH'},
             {url: '/teachers/korean', fa: 'استاد کره ای', en: 'Korean', icon: false, textIcon:'KO'},
             {url: '/teachers/japanese', fa: 'استاد ژاپنی', en: 'Japanese', icon: false, textIcon:'JA'},
-            {url: '/teachers/arabic', fa: 'استاد عربی', en: 'Arabic', icon: false, textIcon:'AR'},
+            {url: '/teachers/arabic', fa: 'استاد نروژی', en: 'Norwegian', icon: false, textIcon:'AR'},
             {url: '/office/', fa: 'منشی', en: 'Secretary', icon: true},
             {url: '/office/', fa: 'بازاریاب', en: 'Marketing', icon: true},
             {url: '/office/', fa: 'طراح گرافیک', en: 'Graphic Designer', icon: true},

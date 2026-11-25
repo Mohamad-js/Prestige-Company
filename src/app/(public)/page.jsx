@@ -3,6 +3,7 @@ import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, useInView } from "motion/react";
 import {AccordionOS} from "@/components/accordionos";
 import { DestinationCard } from "@/components/destination-card";
 import { NotchedProjectCard } from "@/components/notched-project-card";
@@ -11,6 +12,8 @@ import Timeline from "@/components/ui/timeline";
 
 
 export default function Home() {
+   const footerRef = useRef(null);
+   const footerInView = useInView(footerRef, { once: true, amount: 0.05 });
    const courseTrackRef = useRef(null);
    const courseNudgeTimerRef = useRef(null);
    const courseDragRef = useRef(null);
@@ -306,6 +309,21 @@ export default function Home() {
       suppressCourseClickRef.current = false;
    };
 
+   const languageCards = [
+      { title: "پرتغالی", subtitle: "اروپایی و برزیلی", image: "/pics/languages/Portugal.webp", alt: "پرچم پرتغال" },
+      { title: "انگلیسی", subtitle: "امریکن و بریتیش", image: "/pics/languages/England.webp", alt: "پرچم بریتانیا" },
+      { title: "آلمانی", subtitle: "هوکدویچ و پلات‌دویچ", image: "/pics/languages/Germany.webp", alt: "پرچم آلمان" },
+      { title: "فرانسوی", subtitle: "متروپولیتن و کبک", image: "/pics/languages/French.webp", alt: "پرچم فرانسه" },
+      { title: "دانمارکی", subtitle: "استاندارد و جوتلاندیک", image: "/pics/languages/Denmark.webp", alt: "پرچم دانمارک" },
+      { title: "هلندی", subtitle: "استاندارد، هلندیک، فلاندری", image: "/pics/languages/Holand.webp", alt: "پرچم هلند" },
+      { title: "اسپانیایی", subtitle: "اروپایی و آمریکای لاتین", image: "/pics/languages/Spain.webp", alt: "پرچم اسپانیا" },
+      { title: "ترکی استانبولی", subtitle: "ترکی استانبولی", image: "/pics/languages/Turkey.webp", alt: "پرچم ترکیه" },
+      { title: "چینی", subtitle: "ماندارین", image: "/pics/languages/China.webp", alt: "پرچم چین" },
+      { title: "کره ای", subtitle: "کره ای استاندارد", image: "/pics/languages/Korea.webp", alt: "پرچم کره جنوبی" },
+      { title: "ژاپنی", subtitle: "ژاپنی استاندارد", image: "/pics/languages/Japan.webp", alt: "پرچم ژاپن" },
+      { title: "نروژی", subtitle: "بوکمول و نینورسک", image: "/pics/languages/Norway.webp", alt: "پرچم نروژ" },
+   ];
+
    return (
       <div className="min-w-full min-h-dvh flex flex-col items-center justify-center overflow-x-clip">
          <div className="relative w-full min-h-dvh flex flex-col justify-center items-center z-2">
@@ -398,174 +416,69 @@ export default function Home() {
 
          <Timeline />
 
-         <div className="z-2 pl-10 w-2/3 min-h-dvh flex justify-start items-center content-center flex-wrap gap-5 font-(family-name:--vazirb)">
-            <div className="w-full text-white tracking-widest text-2xl text-center font-(family-name:--vazirt)">زبان های ما</div>
-
-            <div className="w-100 h-fit p-5 border backdrop-blur-lg rounded-3xl bg-white/30 flex justify-start items-start overflow-hidden hover:bg-white transition duration-300 cursor-pointer hover:scale-105 group active:scale-103">
-               <div className="w-full h-20 flex flex-row-reverse justify-start items-center gap-3">
-                  <div className="w-20 h-20 relative overflow-hidden rounded-[50%]">
-                     <Image className="object-cover"
-                        src='/pics/languages/Portugal.jpg'
-                        alt='image'
-                        fill
-                     />
-                  </div>
-                  <div className="w-0.5 h-full bg-white group-hover:bg-gray-300"></div>
-                  <div className="w-fit h-full flex flex-col justify-center items-end gap-3">
-                     <p className="text-2xl text-white font-bold group-hover:text-gray-500">پرتغالی</p>
-                     <p className="text-sm tracking-widest text-white font-(family-name:--vazirt) group-hover:text-gray-500">اروپایی و برزیلی</p>
-                  </div>
+         <section className="z-2 w-full px-6 py-16 font-(family-name:--vazirb)" dir="rtl" aria-labelledby="languages-heading">
+            <h2 id="languages-heading" className="mb-12 text-center text-2xl tracking-widest text-black font-(family-name:--vazirt)">زبان های ما</h2>
+            <div className="pb-14">
+               <div className="mx-auto grid max-w-6xl grid-cols-6 justify-items-center gap-x-1 gap-y-16 px-0 sm:gap-x-8">
+                  {languageCards.map((language) => (
+                     <div key={language.title} className="group relative flex w-[clamp(2.8rem,10vw,9rem)] flex-col items-center">
+                        <div className="relative aspect-square cursor-pointer w-full overflow-hidden rounded-full border-2 border-white/80 shadow-lg transition-transform duration-300 ease-out group-hover:scale-[1.2] group-hover:border-white group-hover:shadow-[0_0_28px_rgba(224,0,210,0.45)]">
+                           <Image
+                              className="object-cover"
+                              src={language.image}
+                              alt={language.alt}
+                              fill
+                              sizes="(max-width: 640px) 44px, (max-width: 1024px) 10vw, 144px"
+                           />
+                           <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center rounded-full bg-black/50 px-1 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100">
+                              <p className="text-xl leading-tight">{language.title}</p>
+                              <p className="mt-1 text-xs leading-tight text-white/85">{language.subtitle}</p>
+                           </div>
+                        </div>
+                     </div>
+                  ))}
                </div>
             </div>
+         </section>
 
-            <div className="w-100 h-fit p-5 border backdrop-blur-lg rounded-3xl bg-white/30 flex justify-start items-start overflow-hidden hover:bg-white transition duration-300 cursor-pointer hover:scale-105 group active:scale-103">
-               <div className="w-full h-20 flex flex-row-reverse justify-start items-center gap-3">
-                  <div className="w-20 h-20 relative overflow-hidden rounded-[50%]">
-                     <Image className="object-cover"
-                        src='/pics/languages/England.jpg'
-                        alt='image'
-                        fill
-                     />
+         <footer
+            ref={footerRef}
+            dir="rtl"
+            className="relative z-0 h-[min(760px,88vh)] w-full [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] font-(family-name:--vazirt)"
+         >
+            <motion.div
+               className="fixed bottom-0 h-[min(760px,88vh)] w-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-white/10 bg-[#11111a] text-white"
+               initial={{ opacity: 0, filter: "blur(14px)" }}
+               animate={footerInView ? { opacity: 1, filter: "blur(0px)" } : { opacity: 0, filter: "blur(14px)" }}
+               transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+            >
+               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_0%,rgba(210,0,255,.18),transparent_42%),radial-gradient(ellipse_at_10%_100%,rgba(255,0,100,.12),transparent_38%)]" />
+               <div className="relative mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-6 py-12 sm:px-10 md:grid-cols-3 lg:grid-cols-6">
+                  <div className="space-y-4 md:col-span-3 lg:col-span-2">
+                     <Link href="/" aria-label="صفحه اصلی غزل" className="inline-flex items-center gap-3">
+                        <Image src="/OurLogo.png" alt="نشان موسسه زبان غزل" width={52} height={52} className="size-13 object-contain" />
+                        <span className="font-(family-name:--vazirb) text-xl">مرکز زبان غزل</span>
+                     </Link>
+                     <p className="max-w-sm text-sm leading-7 text-white/70">یادگیری زبان را با دوره های تخصصی و متناسب با هدف خود آغاز کنید.</p>
+                     <Link href="/level" className="inline-flex rounded-full bg-gradient-to-l from-[#8c00ff] to-[#ed168c] px-5 py-2 text-sm transition hover:brightness-110">تعیین سطح</Link>
                   </div>
-                  <div className="w-0.5 h-full bg-white group-hover:bg-gray-300"></div>
-                  <div className="w-fit h-full flex flex-col justify-center items-end gap-3">
-                     <p className="text-2xl text-white font-bold group-hover:text-gray-500">انگلیسی</p>
-                     <p className="text-sm tracking-widest text-white font-(family-name:--vazirt) group-hover:text-gray-500">امریکن و بریتیش</p>
-                  </div>
+                  {[
+                     { heading: "دسترسی سریع", links: [["صفحه اصلی", "/"], ["دوره ها", "/courses"], ["تعیین سطح", "/level"], ["درباره ی ما", "/about"], ["استخدام", "/join"]] },
+                     { heading: "زبان ها", links: [["انگلیسی", "/languages/english"], ["فرانسوی", "/languages/french"], ["اسپانیایی", "/languages/spanish"], ["هلندی", "/languages/duth"], ["دانمارکی", "/languages/danish"], ["ترکی استانبولی", "/languages/turkish"], ["آلمانی", "/languages/german"], ["پرتغالی", "/languages/portuguese"], ["چینی", "/languages/chinese"], ["کره ای", "/languages/korean"], ["ژاپنی", "/languages/japanese"], ["نروژی", "/languages/arabic"]] },
+                     { heading: "دوره ها", links: [["دوره های عمومی", "/general/elementary"], ["آمادگی سفر", "/general/journey"], ["آمادگی مهاجرت", "/general/journey"], ["اکسنت", "/sub_skills/accent"], ["نتفلیکس", "/sub_skills/netflix"], ["بحث آزاد", "/sub_skills/free-discussion"], ["رنگاهنگ", "/kids/rangahang"], ["تربیت مدرس", "/ttc"], ["دوره های مشاغل", "/jobs"]] },
+                     { heading: "آزمون ها", links: [["آیلتس IELTS", "/enExams/"], ["تافل TOEFL", "/enExams/"], ["تافل TOEIC", "/enExams/"], ["SAT", "/enExams/"], ["دولینگو", "/enExams/"], ["PTE", "/enExams/"], ["IGCSE", "/enExams/"], ["ACT", "/enExams/"], ["CELPIP", "/enExams/"], ["OET", "/enExams/"], ["آزمون های فرانسوی", "/exams/"], ["آزمون های سایر زبان ها", "/exams/"]] },
+                  ].map((group) => (
+                     <nav key={group.heading} aria-label={group.heading}>
+                        <h2 className="mb-4 font-(family-name:--vazirb) text-sm">{group.heading}</h2>
+                        <ul className="space-y-2.5 text-xs leading-5 text-white/65">
+                           {group.links.map(([label, href]) => <li key={`${label}-${href}`}><Link className="transition hover:text-white" href={href}>{label}</Link></li>)}
+                        </ul>
+                     </nav>
+                  ))}
                </div>
-            </div>
-
-            <div className="w-100 h-fit p-5 border backdrop-blur-lg rounded-3xl bg-white/30 flex justify-start items-start overflow-hidden hover:bg-white transition duration-300 cursor-pointer hover:scale-105 group active:scale-103">
-               <div className="w-full h-20 flex flex-row-reverse justify-start items-center gap-3">
-                  <div className="w-20 h-20 relative overflow-hidden rounded-[50%]">
-                     <Image className="object-cover"
-                        src='/pics/languages/Germany.jpg'
-                        alt='image'
-                        fill
-                     />
-                  </div>
-                  <div className="w-0.5 h-full bg-white group-hover:bg-gray-300"></div>
-                  <div className="w-fit h-full flex flex-col justify-center items-end gap-3">
-                     <p className="text-2xl text-white font-bold group-hover:text-gray-500">آلمانی</p>
-                     <p className="text-sm tracking-widest text-white font-(family-name:--vazirt) group-hover:text-gray-500">هوکدویچ و پلات‌دویچ</p>
-                  </div>
-               </div>
-            </div>
-
-            <div className="w-100 h-fit p-5 border backdrop-blur-lg rounded-3xl bg-white/30 flex justify-start items-start overflow-hidden hover:bg-white transition duration-300 cursor-pointer hover:scale-105 group active:scale-103">
-               <div className="w-full h-20 flex flex-row-reverse justify-start items-center gap-3">
-                  <div className="w-20 h-20 relative overflow-hidden rounded-[50%]">
-                     <Image className="object-cover"
-                        src='/pics/languages/French.jpg'
-                        alt='image'
-                        fill
-                     />
-                  </div>
-                  <div className="w-0.5 h-full bg-white group-hover:bg-gray-300"></div>
-                  <div className="w-fit h-full flex flex-col justify-center items-end gap-3">
-                     <p className="text-2xl text-white font-bold group-hover:text-gray-500">فرانسوی</p>
-                     <p className="text-sm tracking-widest text-white font-(family-name:--vazirt) group-hover:text-gray-500">متروپولیتن و کبک</p>
-                  </div>
-               </div>
-            </div>
-
-            <div className="w-100 h-fit p-5 border backdrop-blur-lg rounded-3xl bg-white/30 flex justify-start items-start overflow-hidden hover:bg-white transition duration-300 cursor-pointer hover:scale-105 group active:scale-103">
-               <div className="w-full h-20 flex flex-row-reverse justify-start items-center gap-3">
-                  <div className="w-20 h-20 relative overflow-hidden rounded-[50%]">
-                     <Image className="object-cover"
-                        src='/pics/languages/Denmark.jpg'
-                        alt='image'
-                        fill
-                     />
-                  </div>
-                  <div className="w-0.5 h-full bg-white group-hover:bg-gray-300"></div>
-                  <div className="w-fit h-full flex flex-col justify-center items-end gap-3">
-                     <p className="text-2xl text-white font-bold group-hover:text-gray-500">دانمارکی</p>
-                     <p className="text-sm tracking-widest text-white font-(family-name:--vazirt) group-hover:text-gray-500">استاندارد و جوتلاندیک</p>
-                  </div>
-               </div>
-            </div>
-
-            <div className="w-100 h-fit p-5 border backdrop-blur-lg rounded-3xl bg-white/30 flex justify-start items-start overflow-hidden hover:bg-white transition duration-300 cursor-pointer hover:scale-105 group active:scale-103">
-               <div className="w-full h-20 flex flex-row-reverse justify-start items-center gap-3">
-                  <div className="w-20 h-20 relative overflow-hidden rounded-[50%]">
-                     <Image className="object-cover"
-                        src='/pics/languages/Holand.jpg'
-                        alt='image'
-                        fill
-                     />
-                  </div>
-                  <div className="w-0.5 h-full bg-white group-hover:bg-gray-300"></div>
-                  <div className="w-fit h-full flex flex-col justify-center items-end gap-4">
-                     <p className="text-2xl text-white font-bold group-hover:text-gray-500">هلندی</p>
-                     <p className="text-sm tracking-widest text-white font-(family-name:--vazirt) group-hover:text-gray-500">استاندارد, هلندیک, فلاندری</p>
-                  </div>
-               </div>
-            </div>
-
-         </div>
-
-
-         <div className="w-full min-h-dvh flex flex-col justify-end items-end z-2 p-5">
-            <div className="relative w-full min-h-[60dvh] border bg-black rounded-xl  flex flex-row-reverse items-center justify-start pr-20 gap-20 text-white font-(family-name:--vazirt)">
-
-               <div className="w-fit h-full flex flex-col justify-evenly items-end gap-2">
-                  <div className="text-white font-(family-name:--vazirb) mb-3">آزمون ها</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">IELTS</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">TOEFL</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">SAT</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">PTE</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">CAE</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">TOLIMO</div>
-               </div>
-
-               <div className="w-fit h-full flex flex-col justify-evenly items-end gap-2">
-                  <div className="font-(family-name:--vazirb) mb-3">زبان ها</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">انگلیسی</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">فرانسوی</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">پرتغالی</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">آلمانی</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">هلندی</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">دانمارکی</div>
-               </div>
-
-               <div className="w-fit h-full flex flex-col justify-evenly items-end gap-2">
-                  <div className="font-(family-name:--vazirb) mb-3">دوره ها</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">گروهی</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">خصوصی</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">کودکان</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">نوجوانان</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">بزرگسال</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">مهاجرت</div>
-               </div>
-
-               <div className="w-fit h-full flex flex-col justify-evenly items-end gap-2">
-                  <div className="font-(family-name:--vazirb) mb-3">دیگر</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">استخدام در هامینگ</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">تربیت مدرس</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">کتاب ها</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">تعیین سطح</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">اطلاعات تماس</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer">درباره ی ما</div>
-                  <div className="font-light tracking-widest text-white/80 hover:text-white cursor-pointer"></div>
-               </div>
-
-               <div className="absolute left-0 w-1/4 h-fit flex flex-col justify-center items-center gap-3">
-                  <div className="relative w-70 h-40 overflow-hidden flex justify-center items-center">
-                     <Image className='object-contain drop-shadow-sm'
-                        src='/OurLogo.png'
-                        alt='logo'
-                        fill
-                        size={100}
-                     />
-                  </div>
-                  <div className="relative bottom-0 mb-5 tracking-widest z-1 text-xl font-light text-white font-(family-name:--motevasel)" dir='rtl'>موسسه زبان های خارجی غزل</div>
-               </div>
-               <div className="w-full absolute left-0 bottom-0 text-center text-xs mb-2 text-white/50 font-(family-name:--vazirt)">تمامی حقوق برای آموزشگاه زبان های خارجی غزل محفوظ است</div>
-
-            </div>
-
-         </div>
+               <div className="relative min-h-6 border-t border-white/10 px-6 py-0.5 text-center text-[10px] leading-4 text-white/45">© تمامی حقوق برای موسسه زبان های خارجی غزل محفوظ است.</div>
+            </motion.div>
+         </footer>
 
       </div>
    );
