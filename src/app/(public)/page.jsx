@@ -9,6 +9,7 @@ import { DestinationCard } from "@/components/destination-card";
 import { NotchedProjectCard } from "@/components/notched-project-card";
 import { NumberTicker } from "@/components/velora/number-ticker";
 import Timeline from "@/components/ui/timeline";
+import { BorderBeam } from "@/components/ui/border-beam";
 
 
 export default function Home() {
@@ -175,22 +176,135 @@ export default function Home() {
       },
    ];
 
-   const stats = [
-      { value: 248, title: "زبان آموز" },
-      { value: 7, title: "کشور" },
-      { value: 12, title: "سال تجربه" },
-      { value: 84, title: "دوره آموزشی" },
-   ];
+   const footerData = [
+      {
+         heading: "زبان ها",
+         links: [
+            ["انگلیسی", "/languages/english"],
+            ["فرانسوی", "/languages/french"],
+            ["اسپانیایی", "/languages/spanish"],
+            ["هلندی", "/languages/duth"],
+            ["دانمارکی", "/languages/danish"],
+            ["ترکی استانبولی", "/languages/turkish"],
+            ["آلمانی", "/languages/german"],
+            ["پرتغالی", "/languages/portuguese"],
+            ["چینی", "/languages/chinese"],
+            ["کره ای", "/languages/korean"],
+            ["ژاپنی", "/languages/japanese"],
+            ["نروژی", "/languages/arabic"]
+         ]
+      },
+      {
+         heading: "جنرال",
+         links: [
+            ["مبتدی", "/general/elementary"],
+            ["پیش متوسط", "/general/pre_intermediate"],
+            ["متوسط", "/general/intermediate"],
+            ["پیش پیشرفته", "/general/upper_intermediate"],
+            ["پیشرفته", "/general/advanced"],
+            ["آمادگی سفر", "/general/journey"],
+            ["آمادگی مهاجرت", "/general/journey"]
+         ]
+      },
+      {
+         heading: "ریز مهارت",
+         links: [
+            ["سوئیچ", "/sub_skills/switch"],
+            ["اکسنت", "/sub_skills/accent"],
+            ["نت فلیکس", "/sub_skills/netflix"],
+            ["استریت", "/sub_skills/netflix"],
+            ["رنگاهنگ", "/kids/rangahang"],
+            ["رایتینگ", "/sub_skills/writing"],
+            ["لیسنینگ", "/sub_skills/listening"],
+            ["اسپیکینگ", "/sub_skills/speaking"],
+            ["ریدینگ", "/sub_skills/reading"],
+            ["درک ادبیات", "/sub_skills/literature"],
+            ["مقاله نویسی", "/sub_skills/essay"],
+            ["شدوئینگ", "/sub_skills/essay"]
+         ]
+      },
+      {
+         heading: "تربیت مدرس",
+         links: [
+            ["روانشناسی آموزش", "/ttc/"],
+            ["آموزش اسپیکینگ", "/ttc/"],
+            ["آموزش رایتینگ", "/ttc/"],
+            ["آموزش ریدینگ", "/ttc/"],
+            ["آموزش لیسنینگ", "/ttc/"],
+            ["متد CLIL", "/ttc/"],
+            ["متد TBLT", "/ttc/"],
+            ["متد CLT", "/ttc/"],
+            ["ارزیابی عملکرد", "/ttc/"],
+            ["مدیریت کلاس", "/ttc/"],
+            ["دوره ی CELTA", "/ttc/"],
+            ["دوره ی DELTA", "/ttc/"]
+         ]
+      },
+      {
+         heading: "مکالمه",
+         links: [
+            ["۲ نفره پیش متوسط", "/conversations/"],
+            ["۲ نفره متوسط", "/conversations/"],
+            ["۲ نفره پیشرفته", "/conversations/"],
+            ["گروهی پیش متوسط", "/conversations/"],
+            ["گروهی متوسط", "/conversations/"],
+            ["گروهی پیشرفته", "/conversations/"]
+         ]
+      },
+      {
+         heading: "مشاغل",
+         links: [
+            ["زبان پزشکی", "/jobs/"],
+            ["زبان پرستاری", "/jobs/"],
+            ["زبان مهندسی", "/jobs/"],
+            ["زبان کامپیوتر", "/jobs/"],
+            ["زبان گردشگری", "/jobs/"],
+            ["زبان هتلداری", "/jobs/"],
+            ["زبان مهمانداری", "/jobs/"],
+            ["زبان حقوق", "/jobs/"],
+            ["زبان مدیریت", "/jobs/"],
+            ["زبان برنامه نویسی", "/jobs/"],
+            ["زبان معماری", "/jobs/"],
+            ["زبان تجارت", "/jobs/"]
+         ]
+      },
+      {
+         heading: "آمادگی آزمون",
+         links: [
+            ["IELTS", "/enExams/"],
+            ["TOEFL", "/enExams/"],
+            ["TOEIC", "/enExams/"],
+            ["SAT", "/enExams/"],
+            ["DUOLINGO", "/enExams/"],
+            ["PEARSON", "/enExams/"],
+            ["IGSCE", "/enExams/"],
+            ["ACT", "/enExams/"],
+            ["CELPIP", "/enExams/"],
+            ["OET", "/enExams/"],
+            ["FCE", "/enExams/"],
+            ["CAE", "/enExams/"]
+         ]
+      },
+      {
+         heading: "دیگر آزمون ها",
+         links: [
+            ["TEF", "/exams/"],
+            ["TCF", "/exams/"],
+            ["DELF / DALF", "/exams/"],
+            ["DELE", "/exams/"],
+            ["CCSE", "/exams/"],
+            ["Prøve i Dansk", "/exams/"],
+            ["TÖMER", "/exams/"],
+            ["Goethe", "/exams/"],
+            ["TestDaF", "/exams/"],
+            ["HSK", "/exams/"],
+            ["JLPT", "/exams/"]
+         ]
+      },
+   ]
 
-   const renderStatCard = (stat) => (
-      <div
-         key={stat.title}
-         className="relative z-30 flex w-full p-5 flex-col items-center justify-between gap-5 rounded-2xl border  bg-gray-100 text-center shadow-xl"
-      >
-         <NumberTicker value={stat.value} locale="fa-IR" className="font-(family-name:--vazirt) z-30 text-5xl font-light leading-none text-slate-900" />
-         <div className="font-(family-name:--vazirt) text-md leading-relaxed text-slate-900">{stat.title}</div>
-      </div>
-   );
+
+
 
    const nudgeCourses = (direction) => {
       const track = courseTrackRef.current;
@@ -310,18 +424,18 @@ export default function Home() {
    };
 
    const languageCards = [
-      { title: "پرتغالی", subtitle: "اروپایی و برزیلی", image: "/pics/languages/Portugal.webp", alt: "پرچم پرتغال" },
-      { title: "انگلیسی", subtitle: "امریکن و بریتیش", image: "/pics/languages/England.webp", alt: "پرچم بریتانیا" },
-      { title: "آلمانی", subtitle: "هوکدویچ و پلات‌دویچ", image: "/pics/languages/Germany.webp", alt: "پرچم آلمان" },
-      { title: "فرانسوی", subtitle: "متروپولیتن و کبک", image: "/pics/languages/French.webp", alt: "پرچم فرانسه" },
-      { title: "دانمارکی", subtitle: "استاندارد و جوتلاندیک", image: "/pics/languages/Denmark.webp", alt: "پرچم دانمارک" },
-      { title: "هلندی", subtitle: "استاندارد، هلندیک، فلاندری", image: "/pics/languages/Holand.webp", alt: "پرچم هلند" },
-      { title: "اسپانیایی", subtitle: "اروپایی و آمریکای لاتین", image: "/pics/languages/Spain.webp", alt: "پرچم اسپانیا" },
-      { title: "ترکی استانبولی", subtitle: "ترکی استانبولی", image: "/pics/languages/Turkey.webp", alt: "پرچم ترکیه" },
-      { title: "چینی", subtitle: "ماندارین", image: "/pics/languages/China.webp", alt: "پرچم چین" },
-      { title: "کره ای", subtitle: "کره ای استاندارد", image: "/pics/languages/Korea.webp", alt: "پرچم کره جنوبی" },
-      { title: "ژاپنی", subtitle: "ژاپنی استاندارد", image: "/pics/languages/Japan.webp", alt: "پرچم ژاپن" },
-      { title: "نروژی", subtitle: "بوکمول و نینورسک", image: "/pics/languages/Norway.webp", alt: "پرچم نروژ" },
+      { title: "پرتغالی", image: "/pics/languages/Portugal.webp", alt: "پرچم پرتغال" },
+      { title: "انگلیسی", image: "/pics/languages/England.webp", alt: "پرچم بریتانیا" },
+      { title: "آلمانی", image: "/pics/languages/Germany.webp", alt: "پرچم آلمان" },
+      { title: "فرانسوی", image: "/pics/languages/French.webp", alt: "پرچم فرانسه" },
+      { title: "دانمارکی", image: "/pics/languages/Denmark.webp", alt: "پرچم دانمارک" },
+      { title: "هلندی", image: "/pics/languages/Holand.webp", alt: "پرچم هلند" },
+      { title: "اسپانیایی", image: "/pics/languages/Spain.webp", alt: "پرچم اسپانیا" },
+      { title: "ترکی", image: "/pics/languages/Turkey.webp", alt: "پرچم ترکیه" },
+      { title: "چینی", image: "/pics/languages/China.webp", alt: "پرچم چین" },
+      { title: "کره ای", image: "/pics/languages/Korea.webp", alt: "پرچم کره جنوبی" },
+      { title: "ژاپنی", image: "/pics/languages/Japan.webp", alt: "پرچم ژاپن" },
+      { title: "نروژی", image: "/pics/languages/Norway.webp", alt: "پرچم نروژ" },
    ];
 
    return (
@@ -338,12 +452,31 @@ export default function Home() {
                      autoPlayInterval={5000}
                   />
                </div>
-
             </div>
 
-            <section aria-label="آمار آموزشگاه" dir="rtl" className="absolute left-0 z-50 grid w-full grid-cols-4 gap-x-30 px-10" style={{ top: 'calc(100svh - 180px)' }}>
-               {stats.map(renderStatCard)}
+            <section className="relative -mt-40 px-10 z-21 w-full" dir="rtl" aria-labelledby="languages-heading">
+                  <div className="relative isolate w-full flex bg-white rounded-4xl shadow-lg p-5">
+                     <BorderBeam size={260} duration={9} colorFrom="#ed168c" colorTo="#8c00ff" borderWidth={2} />
+                     {
+                        languageCards.map((language) => (
+                        <div key={language.title} className="w-full group relative flex flex-nowrap justify-between flex-col items-center">
+                           <div className="relative aspect-square cursor-pointer lg:w-18 sm:w-12 sm:rounded-2xl overflow-hidden lg:rounded-4xl shadow-lg transition-transform duration-300 ease-out group-hover:scale-110 group-hover:z-30">
+                              <Image
+                                 className="object-cover"
+                                 src={language.image}
+                                 alt={language.alt}
+                                 fill
+                                 sizes="(max-width: 640px) 44px, (max-width: 1024px) 10vw, 144px"
+                              />
+                              <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center rounded-4xl bg-black/70 px-1 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100">
+                                 <p className="text-sm leading-tight font-(family-name:--vazirb)">{language.title}</p>
+                              </div>
+                           </div>
+                        </div>
+                     ))}
+                  </div>
             </section>
+
 
 
             <div id="special-courses" className="z-2 mt-30 w-full min-h-dvh flex flex-col justify-start items-end py-4 px-4">
@@ -416,67 +549,58 @@ export default function Home() {
 
          <Timeline />
 
-         <section className="z-2 w-full px-6 py-16 font-(family-name:--vazirb)" dir="rtl" aria-labelledby="languages-heading">
-            <h2 id="languages-heading" className="mb-12 text-center text-2xl tracking-widest text-black font-(family-name:--vazirt)">زبان های ما</h2>
-            <div className="pb-14">
-               <div className="mx-auto grid max-w-6xl grid-cols-6 justify-items-center gap-x-1 gap-y-16 px-0 sm:gap-x-8">
-                  {languageCards.map((language) => (
-                     <div key={language.title} className="group relative flex w-[clamp(2.8rem,10vw,9rem)] flex-col items-center">
-                        <div className="relative aspect-square cursor-pointer w-full overflow-hidden rounded-full border-2 border-white/80 shadow-lg transition-transform duration-300 ease-out group-hover:scale-[1.2] group-hover:border-white group-hover:shadow-[0_0_28px_rgba(224,0,210,0.45)]">
-                           <Image
-                              className="object-cover"
-                              src={language.image}
-                              alt={language.alt}
-                              fill
-                              sizes="(max-width: 640px) 44px, (max-width: 1024px) 10vw, 144px"
-                           />
-                           <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center rounded-full bg-black/50 px-1 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100">
-                              <p className="text-xl leading-tight">{language.title}</p>
-                              <p className="mt-1 text-xs leading-tight text-white/85">{language.subtitle}</p>
-                           </div>
-                        </div>
-                     </div>
-                  ))}
-               </div>
-            </div>
-         </section>
-
          <footer
             ref={footerRef}
             dir="rtl"
             className="relative z-0 h-[min(760px,88vh)] w-full [clip-path:polygon(0_0,100%_0,100%_100%,0_100%)] font-(family-name:--vazirt)"
          >
             <motion.div
-               className="fixed bottom-0 h-[min(760px,88vh)] w-full overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-white/10 bg-[#11111a] text-white"
+               className="fixed bottom-0 h-[min(760px,88vh)]b w-full flex flex-col justify-between overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden border-t border-white/10 bg-[#11111a] text-white"
                initial={{ opacity: 0, filter: "blur(14px)" }}
                animate={footerInView ? { opacity: 1, filter: "blur(0px)" } : { opacity: 0, filter: "blur(14px)" }}
                transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
             >
                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_0%,rgba(210,0,255,.18),transparent_42%),radial-gradient(ellipse_at_10%_100%,rgba(255,0,100,.12),transparent_38%)]" />
-               <div className="relative mx-auto grid max-w-7xl gap-x-8 gap-y-10 px-6 py-12 sm:px-10 md:grid-cols-3 lg:grid-cols-6">
+
+               <div className="relative w-full flex justify-evenly px-6 py-12">
                   <div className="space-y-4 md:col-span-3 lg:col-span-2">
-                     <Link href="/" aria-label="صفحه اصلی غزل" className="inline-flex items-center gap-3">
-                        <Image src="/OurLogo.png" alt="نشان موسسه زبان غزل" width={52} height={52} className="size-13 object-contain" />
-                        <span className="font-(family-name:--vazirb) text-xl">مرکز زبان غزل</span>
-                     </Link>
-                     <p className="max-w-sm text-sm leading-7 text-white/70">یادگیری زبان را با دوره های تخصصی و متناسب با هدف خود آغاز کنید.</p>
+                     <div className='flex gap-3'>
+                        <Link href="/" aria-label="صفحه اصلی غزل" className="inline-flex items-center gap-3">
+                           <Image
+                              src="/OurLogo.png"
+                              alt="نشان موسسه زبان غزل"
+                              width={52}
+                              height={52}
+                              className="size-13 object-contain"
+                           />
+                        </Link>
+                        <div className='flex flex-col'>
+                           <span className="font-(family-name:--vazirb) text-xl">مرکز زبان غزل</span>
+                           <p className="max-w-sm text-sm leading-7 text-white/70">آخرین کلاس زبانی که میری :)</p>
+                        </div>
+                     </div>
+
                      <Link href="/level" className="inline-flex rounded-full bg-gradient-to-l from-[#8c00ff] to-[#ed168c] px-5 py-2 text-sm transition hover:brightness-110">تعیین سطح</Link>
                   </div>
-                  {[
-                     { heading: "دسترسی سریع", links: [["صفحه اصلی", "/"], ["دوره ها", "/courses"], ["تعیین سطح", "/level"], ["درباره ی ما", "/about"], ["استخدام", "/join"]] },
-                     { heading: "زبان ها", links: [["انگلیسی", "/languages/english"], ["فرانسوی", "/languages/french"], ["اسپانیایی", "/languages/spanish"], ["هلندی", "/languages/duth"], ["دانمارکی", "/languages/danish"], ["ترکی استانبولی", "/languages/turkish"], ["آلمانی", "/languages/german"], ["پرتغالی", "/languages/portuguese"], ["چینی", "/languages/chinese"], ["کره ای", "/languages/korean"], ["ژاپنی", "/languages/japanese"], ["نروژی", "/languages/arabic"]] },
-                     { heading: "دوره ها", links: [["دوره های عمومی", "/general/elementary"], ["آمادگی سفر", "/general/journey"], ["آمادگی مهاجرت", "/general/journey"], ["اکسنت", "/sub_skills/accent"], ["نتفلیکس", "/sub_skills/netflix"], ["بحث آزاد", "/sub_skills/free-discussion"], ["رنگاهنگ", "/kids/rangahang"], ["تربیت مدرس", "/ttc"], ["دوره های مشاغل", "/jobs"]] },
-                     { heading: "آزمون ها", links: [["آیلتس IELTS", "/enExams/"], ["تافل TOEFL", "/enExams/"], ["تافل TOEIC", "/enExams/"], ["SAT", "/enExams/"], ["دولینگو", "/enExams/"], ["PTE", "/enExams/"], ["IGCSE", "/enExams/"], ["ACT", "/enExams/"], ["CELPIP", "/enExams/"], ["OET", "/enExams/"], ["آزمون های فرانسوی", "/exams/"], ["آزمون های سایر زبان ها", "/exams/"]] },
-                  ].map((group) => (
-                     <nav key={group.heading} aria-label={group.heading}>
+
+                  {
+                     footerData.map((group, index) => (
+                     <nav key={index} aria-label={group.heading}>
                         <h2 className="mb-4 font-(family-name:--vazirb) text-sm">{group.heading}</h2>
                         <ul className="space-y-2.5 text-xs leading-5 text-white/65">
-                           {group.links.map(([label, href]) => <li key={`${label}-${href}`}><Link className="transition hover:text-white" href={href}>{label}</Link></li>)}
+                           {
+                              group.links.map(([label, href]) => (
+                                 <li key={`${label}-${href}`}>
+                                    <Link className="transition hover:text-white" href={href}>{label}</Link>
+                                 </li>
+                              ))
+                           }
                         </ul>
                      </nav>
                   ))}
                </div>
-               <div className="relative min-h-6 border-t border-white/10 px-6 py-0.5 text-center text-[10px] leading-4 text-white/45">© تمامی حقوق برای موسسه زبان های خارجی غزل محفوظ است.</div>
+
+               <div className="relative border-t border-white/10 py-3 text-center text-[10px] leading-4 text-white/45">© تمامی حقوق برای موسسه زبان های خارجی غزل محفوظ است.</div>
             </motion.div>
          </footer>
 
