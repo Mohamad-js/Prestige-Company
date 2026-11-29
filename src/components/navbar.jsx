@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronDown } from 'lucide-react'
 import { usePathname, useRouter } from 'next/navigation'
-import Ham from './ham'
+import MobileMenu from './mobile-menu'
 import GradientText from '@/components/GradientText'
 
 // Keep submenu content beside its parent. Adding a section is now only a data change.
@@ -250,7 +250,7 @@ const navItems = [
    },
 
    { id: 'level', url: '/level', fa: 'تعیین سطح', en: 'Level test' },
-   { id: 'about', url: '/about', fa: 'درباره ی ما', en: 'About us' },
+   { id: 'about', url: '/about', fa: 'تماس با ما', en: 'Contact us' },
 ]
 
 // Each mega menu owns its composition: feature image, copy, image position, and link columns.
@@ -460,11 +460,11 @@ function Navbar() {
       >
          <nav
             aria-label="Primary navigation"
-            className={`absolute top-0 p-10 z-50 flex h-15 w-full justify-center items-center gap-x-15 border-0 px-10 transition-all duration-300 ease-out max-[1070px]:invisible ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}
+            className={`absolute top-0 md:px-10 md:py-5 z-50 flex w-full justify-center items-center gap-x-15 border-0 transition-all duration-300 ease-out ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}
             onMouseEnter={cancelScheduledClose}
          >
-            <div className={`w-full flex justify-between flex-row-reverse items-center py-1 px-2 rounded-3xl bg-white text-black shadow-lg shadow-black/10`}>
-               <div className="flex items-center" dir={language === 'fa' ? 'rtl' : 'ltr'}>
+            <div className={`w-full flex justify-between flex-row-reverse items-center py-1 px-2 md:rounded-3xl bg-white text-black shadow-lg shadow-black/10`}>
+               <div className="items-center hidden md:flex" dir={language === 'fa' ? 'rtl' : 'ltr'}>
                   {navItems.map((item) => {
                      const hasSubmenu = Boolean(megaMenus[item.id])
                      const isOpen = openMenuId === item.id
@@ -496,7 +496,7 @@ function Navbar() {
                                  {currentItem && (
                                     <span
                                        aria-hidden="true"
-                                       className="absolute inset-1 -z-10 rounded-2xl bg-black/5"
+                                       className="absolute inset-1 -z-10 rounded-lg md:rounded-2xl bg-black/5"
                                     />
                                  )}
 
@@ -517,6 +517,10 @@ function Navbar() {
                   })}
                </div>
 
+               <div className='block md:hidden'>
+                  <MobileMenu isVisible={isVisible} />
+               </div>
+
                <div className="flex pl-2 w-30 h-full items-center justify-between">
                   <Link href="/" className="flex items-center gap-2" aria-label="Ghazal Center home">
                      <span className="relative block size-7 overflow-hidden">
@@ -532,15 +536,6 @@ function Navbar() {
                         Ghazal
                      </GradientText>
                   </Link>
-
-                  {/*<button*/}
-                  {/*   type="button"*/}
-                  {/*   className={`ml-2 flex size-6 cursor-pointer items-center justify-center rounded bg-gray-100 p-1 text-xs font-semibold text-gray-400 hover:text-black focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current ${language === 'fa' ? 'font-(family-name:--vazirt)' : ''}`}*/}
-                  {/*   onClick={navigate}*/}
-                  {/*   aria-label="Change language"*/}
-                  {/*>*/}
-                  {/*   {language === 'fa' ? 'EN' : 'فا'}*/}
-                  {/*</button>*/}
                </div>
             </div>
          </nav>
@@ -658,15 +653,6 @@ function Navbar() {
             </div>
          )}
 
-         <div className={`invisible top-0 left-0 z-3 flex min-w-full justify-between transition-transform duration-300 ease-out max-[1070px]:visible ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
-            <Ham isScrolled={isScrolled} isVisible={isVisible} />
-            <Link href="/" className="absolute right-3 top-3 flex items-center gap-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current" aria-label="Ghazal Center home">
-               <span className="relative block size-10 overflow-hidden">
-                  <Image className="object-contain" src="/OurLogo.png" alt="Ghazal Center" fill sizes="40px" />
-               </span>
-               <BrandWordmark />
-            </Link>
-         </div>
       </header>
    )
 }

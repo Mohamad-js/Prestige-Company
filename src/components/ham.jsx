@@ -53,13 +53,13 @@ function Ham({ isScrolled = false, isVisible = true }){
 
 
    return(
-      <div className={`w-full fixed top-0 left-0 p-2 flex flex-col justify-between items-start transition-all duration-300 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-full'} ${isScrolled && !open ? 'bg-white shadow-sm' : ''} ${open ? 'backdrop-blur-xs bg-white/20 h-dvh' : ''}`}
+      <div className={`relative p-2 flex flex-col items-start transition-all duration-300 ease-in-out ${isVisible ? 'translate-y-0' : '-translate-y-full'} ${open ? 'fixed inset-0 z-[60] h-dvh w-screen bg-white/20 backdrop-blur-xs' : ''} ${isScrolled && !open ? 'bg-white shadow-sm' : ''}`}
          onClick={(e) => {
             setOpen(false)
          }}
       >
 
-         <div className={`absolute top-0 min-w-1/2 min-h-dvh pt-20 px-2 bg-white rounded-[0_20px_20px_0] transition-all ease-in-out duration-300 ${open ? 'left-0' : '-left-full'} invisible max-[850px]:visible`} onClick={(e) => e.stopPropagation()}>
+         <div className={`absolute top-0 min-w-1/2 min-h-dvh pt-20 px-2 bg-white rounded-[0_20px_20px_0] transition-all ease-in-out duration-300 ${open ? 'left-0 visible' : '-left-full invisible'}`} onClick={(e) => e.stopPropagation()}>
 
             <div className="w-full min-full flex flex-col items-start justify-start gap-1 text-xs">
                {
@@ -83,13 +83,13 @@ function Ham({ isScrolled = false, isVisible = true }){
                <div className="w-9 h-10 cursor-pointer flex flex-col items-center justify-center" >
                   <input className="hidden peer" type="checkbox" checked={open} onChange={(e) => setOpen(e.target.checked)}/>
                   <div
-                     className={`w-[50%] h-0.5 rounded-sm transition-all duration-300 origin-left translate-y-[0.45rem] peer-checked:-rotate-45 peer-checked:bg-black ${isScrolled ? 'bg-black' : 'bg-white'}`}
+                     className={`w-[50%] h-0.5 rounded-sm transition-all duration-300 origin-left translate-y-[0.45rem] peer-checked:-rotate-45 peer-checked:bg-black ${isScrolled ? 'bg-black' : 'bg-black'}`}
                   ></div>
                   <div
-                     className={`w-[50%] h-0.5 rounded-md transition-all duration-300 origin-center peer-checked:hidden peer-checked:bg-black ${isScrolled ? 'bg-black' : 'bg-white'}`}
+                     className={`w-[50%] h-0.5 rounded-md transition-all duration-300 origin-center peer-checked:hidden peer-checked:bg-black ${isScrolled ? 'bg-black' : 'bg-black'}`}
                   ></div>
                   <div
-                     className={`w-[50%] h-0.5 rounded-md transition-all duration-300 origin-left -translate-y-[0.45rem] peer-checked:rotate-45 peer-checked:bg-black ${isScrolled ? 'bg-black' : 'bg-white'}`}
+                     className={`w-[50%] h-0.5 rounded-md transition-all duration-300 origin-left -translate-y-[0.45rem] peer-checked:rotate-45 peer-checked:bg-black ${isScrolled ? 'bg-black' : 'bg-black'}`}
                   ></div>
                </div>
             </label>

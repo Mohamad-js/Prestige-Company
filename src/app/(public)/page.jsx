@@ -423,13 +423,16 @@ export default function Home() {
       suppressCourseClickRef.current = false;
    };
 
-   const languageCards = [
+   const lanCards1 = [
       { title: "پرتغالی", image: "/pics/languages/Portugal.webp", alt: "پرچم پرتغال" },
       { title: "انگلیسی", image: "/pics/languages/England.webp", alt: "پرچم بریتانیا" },
       { title: "آلمانی", image: "/pics/languages/Germany.webp", alt: "پرچم آلمان" },
       { title: "فرانسوی", image: "/pics/languages/French.webp", alt: "پرچم فرانسه" },
       { title: "دانمارکی", image: "/pics/languages/Denmark.webp", alt: "پرچم دانمارک" },
       { title: "هلندی", image: "/pics/languages/Holand.webp", alt: "پرچم هلند" },
+   ]
+
+      const lanCards2 = [
       { title: "اسپانیایی", image: "/pics/languages/Spain.webp", alt: "پرچم اسپانیا" },
       { title: "ترکی", image: "/pics/languages/Turkey.webp", alt: "پرچم ترکیه" },
       { title: "چینی", image: "/pics/languages/China.webp", alt: "پرچم چین" },
@@ -454,27 +457,58 @@ export default function Home() {
                </div>
             </div>
 
-            <section className="relative -mt-40 px-10 z-21 w-full" dir="rtl" aria-labelledby="languages-heading">
-                  <div className="relative isolate w-full flex bg-white rounded-4xl shadow-lg p-5">
-                     <BorderBeam size={260} duration={9} colorFrom="#ed168c" colorTo="#8c00ff" borderWidth={2} />
+            <section className="relative -mt-40 px-5 max-xs:p-0 md:px-10 z-21 w-full" dir="rtl" aria-labelledby="languages-heading">
+               <div className="relative isolate w-full flex flex-col gap-3 md:flex-row bg-white rounded-4xl shadow-lg p-5">
+                  <BorderBeam size={260} duration={9} colorFrom="#ed168c" colorTo="#8c00ff" borderWidth={2} />
+                  <div className='w-full flex'>
                      {
-                        languageCards.map((language) => (
-                        <div key={language.title} className="w-full group relative flex flex-nowrap justify-between flex-col items-center">
-                           <div className="relative aspect-square cursor-pointer lg:w-18 sm:w-12 sm:rounded-2xl overflow-hidden lg:rounded-4xl shadow-lg transition-transform duration-300 ease-out group-hover:scale-110 group-hover:z-30">
-                              <Image
-                                 className="object-cover"
-                                 src={language.image}
-                                 alt={language.alt}
-                                 fill
-                                 sizes="(max-width: 640px) 44px, (max-width: 1024px) 10vw, 144px"
-                              />
-                              <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center rounded-4xl bg-black/70 px-1 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100">
-                                 <p className="text-sm leading-tight font-(family-name:--vazirb)">{language.title}</p>
+                        lanCards1.map((language) => (
+                           <div key={language.title} className="w-full group relative flex flex-nowrap justify-between flex-col items-center">
+                              <div className="relative
+                                 w-10 sm:w-10 md:w-12 lg:w-17 xl:w-20
+                                 rounded-lg md:rounded-xl
+                                 aspect-square cursor-pointer overflow-hidden lg:rounded-4xl shadow-lg transition-transform duration-300 ease-out group-hover:scale-110 group-hover:z-30">
+
+                                 <Image
+                                    className="object-cover"
+                                    src={language.image}
+                                    alt={language.alt}
+                                    fill
+                                    sizes="(max-width: 640px) 44px, (max-width: 1024px) 10vw, 144px"
+                                 />
+                                 <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center rounded-4xl bg-black/70 px-1 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100">
+                                    <p className="text-sm leading-tight font-(family-name:--vazirb)">{language.title}</p>
+                                 </div>
                               </div>
                            </div>
-                        </div>
-                     ))}
+                        ))
+                     }
                   </div>
+                  <div className='w-full flex'>
+                     {
+                        lanCards2.map((language) => (
+                           <div key={language.title} className="w-full group relative flex flex-nowrap justify-between flex-col items-center">
+                              <div className="relative
+                                 w-10 sm:w-10 md:w-12 lg:w-17 xl:w-20
+                                 rounded-lg md:rounded-xl
+                                 aspect-square cursor-pointer overflow-hidden lg:rounded-4xl shadow-lg transition-transform duration-300 ease-out group-hover:scale-110 group-hover:z-30">
+
+                                 <Image
+                                    className="object-cover"
+                                    src={language.image}
+                                    alt={language.alt}
+                                    fill
+                                    sizes="(max-width: 640px) 44px, (max-width: 1024px) 10vw, 144px"
+                                 />
+                                 <div className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center rounded-4xl bg-black/70 px-1 text-center text-white opacity-0 transition-opacity duration-300 ease-out group-hover:opacity-100">
+                                    <p className="text-sm leading-tight font-(family-name:--vazirb)">{language.title}</p>
+                                 </div>
+                              </div>
+                           </div>
+                        ))
+                     }
+                  </div>
+               </div>
             </section>
 
 
