@@ -4,12 +4,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { motion, useInView } from "motion/react";
-import {AccordionOS} from "@/components/accordionos";
 import { DestinationCard } from "@/components/destination-card";
 import { NotchedProjectCard } from "@/components/notched-project-card";
-import { NumberTicker } from "@/components/velora/number-ticker";
 import Timeline from "@/components/ui/timeline";
 import { BorderBeam } from "@/components/ui/border-beam";
+import GhazalHero from "@/components/ui/ghazal-hero";
 
 
 export default function Home() {
@@ -444,20 +443,12 @@ export default function Home() {
    return (
       <div className="min-w-full min-h-dvh flex flex-col items-center justify-center overflow-x-clip">
          <div className="relative w-full min-h-dvh flex flex-col justify-center items-center z-2">
-
-            <div className="relative w-full h-svh min-h-svh overflow-hidden flex flex-col justify-start items-center">
-
-               <div className='relative z-20 w-full h-full min-h-0 flex flex-col justify-start items-center'>
-                  <AccordionOS
-                     className="accordion-os-fullscreen"
-                     containerWidth="100%"
-                     containerHeight="83.333svh"
-                     autoPlayInterval={5000}
-                  />
-               </div>
+            
+            <div className='w-full min-h-dvh bg-white flex items-center'>
+               <GhazalHero />
             </div>
 
-            <section className="relative -mt-40 px-5 max-xs:p-0 md:px-10 z-21 w-full" dir="rtl" aria-labelledby="languages-heading">
+            <section className="relative px-5 max-xs:p-0 md:px-10 z-21 w-full" dir="rtl" aria-labelledby="languages-heading">
                <div className="relative isolate w-full flex flex-col gap-3 md:flex-row bg-white rounded-4xl shadow-lg p-5">
                   <BorderBeam size={260} duration={9} colorFrom="#ed168c" colorTo="#8c00ff" borderWidth={2} />
                   <div className='w-full flex'>
@@ -518,7 +509,7 @@ export default function Home() {
                   دوره های خاص ما
                </div>
 
-               <div className="special-course-marquee [&:has(.destination-card-item:hover)_.destination-card-item:not(:hover)]:[filter:brightness(.72)]" role="region" aria-label="دوره های ویژه">
+               <div className="special-course-marquee" role="region" aria-label="دوره های ویژه">
                   <span className="special-course-edge-shadow special-course-edge-shadow-left" aria-hidden="true" />
                   <span className="special-course-edge-shadow special-course-edge-shadow-right" aria-hidden="true" />
                   <div

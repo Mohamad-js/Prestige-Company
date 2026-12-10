@@ -288,10 +288,11 @@ export function AccordionOS({
               zIndex: activeIndex === null ? 2 : 1,
             }}
             transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+            {isFullscreen && <img src={staticImage} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover object-center blur-2xl" />}
             <img
               src={staticImage}
               alt="Handmade ceramic vessels on a studio shelf"
-              className={`accordion-os-tw-image block h-full w-full rounded-[36px] object-cover object-center ${isFullscreen ? "rounded-none" : "@max-[640px]:rounded-3xl @max-[420px]:rounded-[20px]"}`}
+              className={`accordion-os-tw-image relative block h-full w-full rounded-[36px] ${isFullscreen ? "rounded-none object-contain object-center" : "object-cover object-center @max-[640px]:rounded-3xl @max-[420px]:rounded-[20px]"}`}
               loading="eager"
               decoding="async" />
           </motion.div>
@@ -311,10 +312,11 @@ export function AccordionOS({
                   zIndex: isActive ? 3 : 1,
                 }}
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}>
+                {isFullscreen && <img src={item.image} alt="" aria-hidden="true" className="absolute inset-0 h-full w-full scale-110 object-cover object-center blur-2xl" />}
                 <img
                   src={item.image}
                   alt={item.alt || item.title}
-                  className={`accordion-os-tw-image block h-full w-full rounded-[36px] object-cover object-center ${isFullscreen ? "rounded-none" : "@max-[640px]:rounded-3xl @max-[420px]:rounded-[20px]"}`}
+                  className={`accordion-os-tw-image relative block h-full w-full rounded-[36px] ${isFullscreen ? "rounded-none object-contain object-center" : "object-cover object-center @max-[640px]:rounded-3xl @max-[420px]:rounded-[20px]"}`}
                   loading="eager"
                   decoding="async" />
               </motion.div>

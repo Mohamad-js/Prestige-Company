@@ -463,7 +463,7 @@ function Navbar() {
             className={`absolute top-0 md:px-10 md:py-5 z-50 flex w-full justify-center items-center gap-x-15 border-0 transition-all duration-300 ease-out ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}
             onMouseEnter={cancelScheduledClose}
          >
-            <div className={`w-full flex justify-between flex-row-reverse items-center py-1 px-2 md:rounded-3xl bg-white text-black shadow-lg shadow-black/10`}>
+            <div className={`custom_fade w-full flex justify-between flex-row-reverse items-center md:rounded-3xl bg-white text-black`}>
                <div className="items-center hidden md:flex" dir={language === 'fa' ? 'rtl' : 'ltr'}>
                   {navItems.map((item) => {
                      const hasSubmenu = Boolean(megaMenus[item.id])
