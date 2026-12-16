@@ -362,9 +362,12 @@ function BrandWordmark() {
 
 function Navbar() {
    const pathname = usePathname()
+   const isSliderPage = pathname.startsWith('/slider/')
    const router = useRouter()
    const headerRef = useRef(null)
    const previousScrollY = useRef(0)
+   const deliberateScroll = useRef(false)
+   const deliberateScrollTimer = useRef(null)
    const [language, setLanguage] = useState('fa')
    const [openMenuId, setOpenMenuId] = useState(null)
    const [isScrolled, setIsScrolled] = useState(false)
@@ -372,8 +375,25 @@ function Navbar() {
    const closeTimer = useRef(null)
 
    useEffect(() => {
+      const markDeliberateScroll = () => {
+         deliberateScroll.current = true
+         window.clearTimeout(deliberateScrollTimer.current)
+         deliberateScrollTimer.current = window.setTimeout(() => {
+            deliberateScroll.current = false
+         }, 700)
+      }
+      const handleScrollKey = (event) => {
+         if (["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " "].includes(event.key)) {
+            markDeliberateScroll()
+         }
+      }
+
       const updateScrollState = () => {
          const currentScrollY = window.scrollY
+         if (!deliberateScroll.current) {
+            previousScrollY.current = currentScrollY
+            return
+         }
          setIsScrolled(currentScrollY > 8)
 
          if (openMenuId) {
@@ -396,7 +416,16 @@ function Navbar() {
       previousScrollY.current = window.scrollY
       setIsScrolled(window.scrollY > 8)
       window.addEventListener('scroll', updateScrollState, { passive: true })
-      return () => window.removeEventListener('scroll', updateScrollState)
+      window.addEventListener('wheel', markDeliberateScroll, { passive: true })
+      window.addEventListener('touchmove', markDeliberateScroll, { passive: true })
+      window.addEventListener('keydown', handleScrollKey)
+      return () => {
+         window.removeEventListener('scroll', updateScrollState)
+         window.removeEventListener('wheel', markDeliberateScroll)
+         window.removeEventListener('touchmove', markDeliberateScroll)
+         window.removeEventListener('keydown', handleScrollKey)
+         window.clearTimeout(deliberateScrollTimer.current)
+      }
    }, [openMenuId])
 
    useEffect(() => {
@@ -463,7 +492,7 @@ function Navbar() {
             className={`absolute top-0 md:px-10 md:py-5 z-50 flex w-full justify-center items-center gap-x-15 border-0 transition-all duration-300 ease-out ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}
             onMouseEnter={cancelScheduledClose}
          >
-            <div className={`custom_fade w-full flex justify-between flex-row-reverse items-center md:rounded-3xl bg-white text-black`}>
+            <div className={`custom_fade w-full flex justify-between flex-row-reverse items-center md:rounded-3xl text-black ${isSliderPage ? '!bg-white border border-black/10' : ''}`}>
                <div className="items-center hidden md:flex" dir={language === 'fa' ? 'rtl' : 'ltr'}>
                   {navItems.map((item) => {
                      const hasSubmenu = Boolean(megaMenus[item.id])

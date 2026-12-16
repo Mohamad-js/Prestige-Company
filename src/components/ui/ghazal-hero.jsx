@@ -9,31 +9,36 @@ const slides = [
       src: "/pics/hero/IMG_20261130_114328_619.jpg",
       alt: "دوره های CELTA و TTC",
       title: "دوره های CELTA و TTC",
-      comment: "کلاس های ویژه ی آموزش فن تدریس، روانشناسی آموزش و مدیریت کلاس"
+      comment: "کلاس های ویژه ی آموزش فن تدریس، روانشناسی آموزش و مدیریت کلاس",
+      href: "/slider/teacher-training"
    },
    {
       src: "/pics/hero/IMG_20261130_114328_518.jpg",
       alt: "آمادگی برای سفر",
       title: "دوره های آمادگی برای سفر",
-      comment: "اموزش زبان براساس نیازهای شما برای سفر های تجاری یا تفریحی"
+      comment: "کلاس های آموزش زبان براساس نیازهای شما برای سفر های تجاری یا تفریحی",
+      href: "/slider/travel-preparation"
    },
    {
       src: "/pics/hero/IMG_20261130_114328_425.jpg",
       alt: "آمادگی برای مهاجرت",
       title: "آمادگی برای مهاجرت",
-      comment: "همه ی آنچه که از زیان برای مهاجرت نیاز دارید"
+      comment: "کلاس هایی برای یادگیری همه ی آنچه که از زیان برای مهاجرت نیاز دارید",
+      href: "/slider/immigration-preparation"
    },
    {
       src: "/pics/hero/IMG_20261130_114327_860.jpg",
       alt: "آمادگی برای هر آزمونی",
       title: "آمادگی برای هر آزمونی",
-      comment: "کلاس های آمادگی برای تمامی آزمون های بین المللی"
+      comment: "کلاس های ویژه ی آمادگی برای تمامی آزمون های بین المللی و دانشگاهی",
+      href: "/slider/exam-preparation"
    },
    {
       src: "/pics/hero/IMG_20261130_114327_697.jpg",
-      alt: "دوره هایی  برای تمامی سنین",
-      title: "دوره هایی  برای تمامی سنین",
-      comment: "کلاس‌هایی برای رشد واقعی مهارت‌های زبانی"
+      alt: "دوره هایی برای تمامی سنین",
+      title: "دوره هایی برای تمامی سنین",
+      comment: "کلاس‌هایی برای رشد واقعی و قابل لمس مهارت‌های زبانی از همان ماه اول",
+      href: "/slider/language-variety"
    },
 ];
 
@@ -87,8 +92,8 @@ export default function GhazalHero() {
                </div>
 
                <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
-                  <Link href="/level" className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-fuchsia-700 px-6 text-sm text-white transition-colors duration-200 hover:bg-fuchsia-800 sm:text-base"><span className="absolute inset-0 rounded-[inherit] bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,.45)_50%,transparent_75%)] bg-[length:250%_250%] bg-[position:200%_0] bg-no-repeat transition-[background-position] duration-1000 group-hover:bg-[-100%_0]"/>تعیین سطح رایگان<ArrowLeft className="relative size-4 transition-transform duration-200 group-hover:-translate-x-0.5"/></Link>
-                  <Link href="/models" className="inline-flex h-11 items-center rounded-full bg-fuchsia-50 px-6 text-sm text-fuchsia-800 transition-colors duration-200 hover:bg-fuchsia-100 sm:text-base">آشنایی با دوره‌ها</Link>
+                  <Link href={slides[current].href} className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-fuchsia-700 px-6 text-sm text-white transition-colors duration-200 hover:bg-fuchsia-800 sm:text-base"><span className="absolute inset-0 rounded-[inherit] bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,.45)_50%,transparent_75%)] bg-[length:250%_250%] bg-[position:200%_0] bg-no-repeat transition-[background-position] duration-1000 group-hover:bg-[-100%_0]"/>اطلاعات بیشتر<ArrowLeft className="relative size-4 transition-transform duration-200 group-hover:-translate-x-0.5"/></Link>
+                  <Link href="/models" className="inline-flex h-11 items-center rounded-full bg-fuchsia-50 px-6 text-sm text-fuchsia-800 transition-colors duration-200 hover:bg-fuchsia-100 sm:text-base">همه ی دوره‌ها</Link>
                </div>
             </div>
             <div className="relative mx-auto w-full max-w-xl lg:col-span-2 lg:max-w-none">
