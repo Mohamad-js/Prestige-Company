@@ -1,7 +1,7 @@
 export const sliderPages = [
    {
       slug: "exam-preparation",
-      title: "دوره های آمادگی برای هر آزمونی",
+      title: "آمادگی برای آزمون",
       claim: "کلاس های آمادگی برای تمامی آزمون های بین المللی",
       image: "/pics/slider/exam.webp",
       alt: "دوره های آمادگی برای هر آزمونی",
@@ -15,7 +15,7 @@ export const sliderPages = [
    },
    {
       slug: "travel-preparation",
-      title: "دوره های آمادگی برای سفر",
+      title: "آمادگی برای سفر",
       claim: "کلاس های آموزش زبان ویژه ی سفرهای تفریحی و کاری شما",
       image: "/pics/slider/trip.webp",
       alt: "دوره های آمادگی برای سفر",
@@ -27,7 +27,7 @@ export const sliderPages = [
    },
    {
       slug: "immigration-preparation",
-      title: "دوره های آمادگی برای مهاجرت",
+      title: "آمادگی برای مهاجرت",
       claim: "کلاس هایی برای یادگیری همه ی آنچه که از زیان برای مهاجرت نیاز دارید",
       image: "/pics/slider/emigration.webp",
       alt: "دوره های آمادگی برای مهاجرت",
@@ -163,9 +163,9 @@ export const courseMenu = [
 ];
 
 export const courseOptions = [
-   { id: "general", title: "دوره های ترمیک" },
+   { id: "general", title: "ترمیک و خصوصی" },
    { id: "immigration", title: "آمادگی مهاجرت" },
-   { id: "exam", title: "آمادگی ازمون" },
+   { id: "exam", title: "آمادگی آزمون" },
    { id: "travel", title: "آمادگی سفر" },
    { id: "ttc", title: "دوره TTC تخصصی" },
    { id: "conversation", title: "آموزش مکالمه" },
@@ -185,7 +185,7 @@ export const sliderCourseIds = {
 
 const extraCourseContent = {
    general: {
-      title: "دوره های ترمیک و خصوصی",
+      title: "کلاس ترمیک و خصوصی",
       claim: "دوره‌های مرحله‌به‌مرحله برای تقویت زبان عمومی و استفاده‌ی روزمره از آن.",
       paragraphs: [
          "این دوره برای زبان‌آموزانی مناسب است که می‌خواهند یادگیری زبان را از سطح متناسب با دانش فعلی خود ادامه دهند.",
@@ -194,7 +194,7 @@ const extraCourseContent = {
       ],
    },
    conversation: {
-      title: "دوره ی آموزش مکالمه-محور",
+      title: "آموزش مکالمه-محور",
       claim: "تمرین گفت‌وگو برای استفاده‌ی روان‌تر و مطمئن‌تر از زبان.",
       paragraphs: [
          "این کلاس برای زبان‌آموزانی مناسب است که می‌خواهند در گفت‌وگوهای روزمره فعال‌تر و با اعتمادبه‌نفس‌تر شرکت کنند.",

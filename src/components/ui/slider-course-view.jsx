@@ -42,7 +42,7 @@ export function SliderCourseView({ initialPage }) {
                </div>
 
                <header className="border-b border-white/25 pb-8">
-                  <h1 className="font-(family-name:--vazirb) text-4xl leading-tight text-black sm:text-6xl">{page.title}</h1>
+                  <h1 className="font-(family-name:--vazirb) text-3xl leading-tight text-black sm:text-6xl">{page.title}</h1>
                   <p className="mt-5 max-w-3xl text-lg leading-9 text-black/85 sm:text-xl">{page.claim}</p>
                </header>
 
@@ -64,7 +64,7 @@ export function SliderCourseView({ initialPage }) {
                      <div id="goals" className="scroll-mt-28">
                         <h3 className="font-bold text-gray-400">{courseMenu[0].items[3].title}</h3>
                         <ul className="text-black">
-                           {goals.map((goal, index) => <li key={index} className="text-base">- {goal}</li>)}
+                           {goals.map((goal, index) => <li key={index} className="text-xs">- {goal}</li>)}
                         </ul>
                      </div>
                      {
