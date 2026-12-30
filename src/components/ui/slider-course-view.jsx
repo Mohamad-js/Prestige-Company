@@ -63,8 +63,10 @@ export function SliderCourseView({ initialPage }) {
                      </div>
                      <div id="goals" className="scroll-mt-28">
                         <h3 className="font-bold text-gray-400">{courseMenu[0].items[3].title}</h3>
-                        <ul className="text-black">
-                           {goals.map((goal, index) => <li key={index} className="text-xs">- {goal}</li>)}
+                        <ul className="text-black flex flex-col gap-2">
+                           {
+                              goals.map((goal, index) => <li key={index} className="w-fit text-sm p-3 bg-gray-100 rounded-full">{goal}</li>)
+                           }
                         </ul>
                      </div>
                      {
@@ -84,6 +86,7 @@ export function SliderCourseView({ initialPage }) {
                </div>
             </div>
          </div>
+
          <DynamicIslandTOC items={courseMenu} />
       </article>
    );

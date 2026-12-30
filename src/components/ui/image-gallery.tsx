@@ -14,9 +14,9 @@ type ImageGalleryProps = {
 
 export default function ImageGallery({ images, basePath }: ImageGalleryProps) {
    return (
-      <ul className="flex w-full flex-wrap items-start justify-start gap-4 py-4 sm:gap-6">
+      <ul className="flex w-full flex-wrap items-start justify-center gap-4 py-4 sm:gap-6">
          {images.map((image) => (
-            <li key={image.name} className="relative aspect-[2/3] w-32 shrink-0 overflow-hidden rounded-md bg-gray-100 shadow-sm sm:w-40">
+            <li key={image.name} className="relative aspect-[2/3] w-20 shrink-0 overflow-hidden rounded-md bg-gray-100 shadow-sm sm:w-40">
                <Image
                   src={`${basePath}/${encodeURIComponent(image.name)}.jpg`}
                   alt={image.alt}
