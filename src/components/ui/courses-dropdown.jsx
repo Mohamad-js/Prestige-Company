@@ -39,7 +39,7 @@ export function CoursesDropdown({ courses, selectedId, onSelect }) {
          className="relative z-[100] isolate p-5 max-w-md"
       >
          <div
-            className={`absolute left-0 top-0 z-10 w-70 overflow-hidden bg-white text-center text-neutral-900 shadow-xl shadow-black/10 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
+            className={`absolute left-0 top-0 z-10 w-40 overflow-hidden bg-white text-center text-neutral-900 shadow-xl shadow-black/5 border transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
                isOpen ? "rounded-3xl" : "rounded-2xl"
             }`}
          >
@@ -49,14 +49,7 @@ export function CoursesDropdown({ courses, selectedId, onSelect }) {
                onClick={toggleDropdown}
                className="cursor-pointer p-4 text-right focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-neutral-500"
             >
-               <div className="block text-base font-semibold text-center">همه ی دوره ها</div>
-               <div
-                  className={`block overflow-hidden text-sm text-neutral-500 transition-all duration-500 ease-[cubic-bezier(0.4,0,0.2,1)] ${
-                     isOpen ? "mt-0 max-h-0 opacity-0" : "mt-0.5 max-h-6 opacity-100"
-                  }`}
-               >
-                  برای مشاهده‌ی دوره‌ها انتخاب کنید
-               </div>
+               <div className="block text-base font-semibold text-center">دیگر دوره ها</div>
             </button>
 
             <div

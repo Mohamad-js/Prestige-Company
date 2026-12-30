@@ -2,9 +2,9 @@
 
 import { useMemo, useState } from "react";
 import { SidebarLight } from "@/components/ui/sidebar-light";
+import { DynamicIslandTOC } from "@/components/ui/dynamic-island-toc";
 import { CoursesDropdown } from "@/components/ui/courses-dropdown";
 import {
-   courseBooksDetails,
    courseMenu,
    courseOptions,
    courseRegistrationDetails,
@@ -12,6 +12,9 @@ import {
    getCourseContent,
    sliderCourseIds,
 } from "@/lib/slider-pages.jsx";
+import ImageGallery from "@/components/ui/image-gallery";
+
+
 
 export function SliderCourseView({ initialPage }) {
    const initialId = sliderCourseIds[initialPage.slug] || "general";
@@ -19,6 +22,7 @@ export function SliderCourseView({ initialPage }) {
    const page = useMemo(() => getCourseContent(selectedId) || initialPage, [selectedId, initialPage]);
    const paragraphs = page.paragraphs;
    const goals = Array.isArray(paragraphs[3]) ? paragraphs[3] : defaultGoals;
+   const images = Array.isArray(paragraphs[4]) ? paragraphs[4] : [];
 
    function selectCourse(id) {
       setSelectedId(id);
@@ -27,13 +31,13 @@ export function SliderCourseView({ initialPage }) {
 
    return (
       <article className="fixed z-10 mx-auto flex h-screen w-full">
-         <aside className="relative z-30 w-1/5 bg-gray-100 pr-10 pt-26">
+         <aside className="relative hidden sm:block z-30 w-1/5 bg-gray-100 pr-10 pt-26">
             <SidebarLight key={selectedId} items={courseMenu} className="[--foreground:black] [--muted:rgba(0,0,0,0.12)] [--muted-foreground:rgba(0,0,0,0.72)] [--border:rgba(255,255,255,0.2)]" />
          </aside>
 
-         <div data-course-content data-lenis-prevent className="h-full min-h-0 w-4/5 overflow-y-auto bg-white px-10 pb-24 pt-15">
+         <div data-course-content data-lenis-prevent className="w-full h-full min-h-0 sm:w-4/5 overflow-y-auto bg-white px-4 pb-24 pt-15 sm:px-10">
             <div className=''>
-               <div className="sticky top-16 z-[100] mb-8 flex justify-end">
+               <div className="sticky top-1 sm:top-16 z-50 mb-8 flex justify-end">
                   <CoursesDropdown courses={courseOptions} selectedId={selectedId} onSelect={selectCourse} />
                </div>
 
@@ -63,8 +67,13 @@ export function SliderCourseView({ initialPage }) {
                            {goals.map((goal, index) => <li key={index} className="text-base">- {goal}</li>)}
                         </ul>
                      </div>
-                     <p id="roadmap" className="scroll-mt-28">{paragraphs[0]}</p>
-                     <p id="books" className="scroll-mt-28">{courseBooksDetails}</p>
+                     {
+                        images.length > 0 && <div id="books" className="scroll-mt-28">
+                           <h3 className="font-bold text-gray-400">{courseMenu[0].items[4].title}</h3>
+                           <ImageGallery images={images} basePath="/pics/TTC" />
+                        </div>
+                     }
+                     <p id="roadmap" className="text-base">{paragraphs[5]}</p>
                   </section>
                   <section id="registration" className="scroll-mt-28 space-y-5 border-t border-white/20 pt-8 text-black/90">
                      <h2 className="font-(family-name:--vazirb) text-2xl">اطلاعات ثبت‌نام در این دوره</h2>
@@ -75,6 +84,7 @@ export function SliderCourseView({ initialPage }) {
                </div>
             </div>
          </div>
+         <DynamicIslandTOC items={courseMenu} />
       </article>
    );
 }

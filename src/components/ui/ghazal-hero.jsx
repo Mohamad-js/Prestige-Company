@@ -7,36 +7,36 @@ import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 const slides = [
    {
       src: "/pics/hero/IMG_20261130_114328_619.jpg",
-      alt: "دوره های CELTA و TTC",
-      title: "دوره های CELTA و TTC",
-      comment: "کلاس های ویژه ی آموزش فن تدریس، روانشناسی آموزش و مدیریت کلاس",
+      alt: "دوره ی TTC تخصصی",
+      title: "دوره ی TTC تخصصی",
+      comment: "کلاس های تخصصی فن تدریس، روانشناسی آموزش و مدیریت کلاس",
       href: "/slider/teacher-training"
    },
    {
       src: "/pics/hero/IMG_20261130_114328_518.jpg",
-      alt: "آمادگی برای سفر",
+      alt: "دوره های آمادگی برای سفر",
       title: "دوره های آمادگی برای سفر",
-      comment: "کلاس های آموزش زبان براساس نیازهای شما برای سفر های تجاری یا تفریحی",
+      comment: "کلاس های آموزش زبان ویژه ی سفرهای تفریحی و کاری شما",
       href: "/slider/travel-preparation"
    },
    {
       src: "/pics/hero/IMG_20261130_114328_425.jpg",
-      alt: "آمادگی برای مهاجرت",
-      title: "آمادگی برای مهاجرت",
+      alt: "دوره های آمادگی برای مهاجرت",
+      title: "دوره های آمادگی برای مهاجرت",
       comment: "کلاس هایی برای یادگیری همه ی آنچه که از زیان برای مهاجرت نیاز دارید",
       href: "/slider/immigration-preparation"
    },
    {
       src: "/pics/hero/IMG_20261130_114327_860.jpg",
-      alt: "آمادگی برای هر آزمونی",
-      title: "آمادگی برای هر آزمونی",
+      alt: "دوره های آمادگی برای هر آزمونی",
+      title: "دوره های آمادگی برای هر آزمونی",
       comment: "کلاس های ویژه ی آمادگی برای تمامی آزمون های بین المللی و دانشگاهی",
       href: "/slider/exam-preparation"
    },
    {
       src: "/pics/hero/IMG_20261130_114327_697.jpg",
-      alt: "دوره هایی برای تمامی سنین",
-      title: "دوره هایی برای تمامی سنین",
+      alt: "دوره های ترمیک و خصوصی",
+      title: "دوره های ترمیک و خصوصی",
       comment: "کلاس‌هایی برای رشد واقعی و قابل لمس مهارت‌های زبانی از همان ماه اول",
       href: "/slider/language-variety"
    },
@@ -79,21 +79,21 @@ export default function GhazalHero() {
          <div className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-8 px-0 sm:px-2 md:gap-10 lg:grid-cols-5 lg:gap-x-8 lg:gap-y-8">
             <div className="flex flex-col items-center gap-5 text-center lg:col-span-3 lg:items-start lg:text-right">
 
-               <span className="rounded-full bg-fuchsia-50 px-4 py-2 text-sm text-fuchsia-800">مرکز زبان غزل</span>
+               <span className="rounded-full bg-purple-50 px-4 py-2 text-sm font-semibold text-purple-800">مرکز زبان غزل</span>
                <div className="relative w-full">
                   {outgoing !== null && <div aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 copy-slide-out ${slideDirection > 0 ? "copy-slide-out-next" : "copy-slide-out-prev"}`}>
-                     <h1 className="font-(family-name:--vazirb) text-3xl leading-[1.4] text-slate-950 sm:text-4xl lg:text-5xl">{slides[outgoing].title}</h1>
+                     <h1 className="font-(family-name:--vazirb) text-xl leading-[1.4] text-purple-500 sm:text-4xl lg:text-5xl">{slides[outgoing].title}</h1>
                      <p className="max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">{slides[outgoing].comment}</p>
                   </div>}
+
                   <div key={current} className={`copy-slide-in ${slideDirection > 0 ? "copy-slide-in-next" : "copy-slide-in-prev"}`}>
-                     <h1 id="ghazal-hero-title" className="font-(family-name:--vazirb) text-3xl leading-[1.4] text-slate-950 sm:text-4xl lg:text-5xl">{slides[current].title}</h1>
+                     <h1 id="ghazal-hero-title" className="font-(family-name:--vazirb) text-xl leading-[1.4] text-purple-500 sm:text-4xl lg:text-5xl">{slides[current].title}</h1>
                      <p className="max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">{slides[current].comment}</p>
                   </div>
                </div>
 
                <div className="flex flex-wrap items-center justify-center gap-3 lg:justify-start">
                   <Link href={slides[current].href} className="group relative inline-flex h-11 items-center gap-2 overflow-hidden rounded-full bg-fuchsia-700 px-6 text-sm text-white transition-colors duration-200 hover:bg-fuchsia-800 sm:text-base"><span className="absolute inset-0 rounded-[inherit] bg-[linear-gradient(45deg,transparent_25%,rgba(255,255,255,.45)_50%,transparent_75%)] bg-[length:250%_250%] bg-[position:200%_0] bg-no-repeat transition-[background-position] duration-1000 group-hover:bg-[-100%_0]"/>اطلاعات بیشتر<ArrowLeft className="relative size-4 transition-transform duration-200 group-hover:-translate-x-0.5"/></Link>
-                  <Link href="/models" className="inline-flex h-11 items-center rounded-full bg-fuchsia-50 px-6 text-sm text-fuchsia-800 transition-colors duration-200 hover:bg-fuchsia-100 sm:text-base">همه ی دوره‌ها</Link>
                </div>
             </div>
             <div className="relative mx-auto w-full max-w-xl lg:col-span-2 lg:max-w-none">
@@ -115,8 +115,8 @@ export default function GhazalHero() {
                </div>
             </div>
             <div className="grid w-full grid-cols-1 items-center gap-6 md:gap-y-8 lg:col-span-5 lg:grid-cols-5 lg:gap-8">
-               <div className="relative w-full min-w-0 overflow-hidden lg:col-span-3" aria-label="پیش‌نمایش تصاویر">
-                  <div className="relative  border rounded-3xl h-30 w-full overflow-hidden" aria-label="پیش‌نمایش تصاویر">
+               <div className="relative w-full min-w-0 overflow-hidden lg:col-span-3 hidden lg:block" aria-label="پیش‌نمایش تصاویر">
+                  <div className="relative border rounded-3xl h-30 w-full overflow-hidden" aria-label="پیش‌نمایش تصاویر">
                      {
                         slides.map((slide, index) => {
                            let offset = (index - current + slides.length) % slides.length;
@@ -136,8 +136,20 @@ export default function GhazalHero() {
                      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 bg-[linear-gradient(to_right,white_0%,rgba(255,255,255,0)_24%,rgba(255,255,255,0)_76%,white_100%)]" />
                   </div>
                </div>
-               <div className="flex min-h-14 items-center justify-center gap-4 px-6 text-center text-slate-700 lg:col-span-2" aria-live="polite">
-                  تست
+
+               <div className="w-full h-30 flex flex-col items-center justify-center gap-2 p-3 lg:p-6 text-center text-slate-700 lg:col-span-2 bg-gray-100 rounded-xl" aria-live="polite">
+                  <div className='w-full flex justify-between'>
+                     <p className='text-sm'>پشتیبانی در لحظه پیامکی:</p>
+                     <p className=''>۳۰۰۰۲۱۲۸۰۹۷۰۳۳</p>
+                  </div>
+                  <div className='w-full flex justify-between'>
+                     <p className='text-sm'>پشتیبانی آنلاین در تلگرام:</p>
+                     <p className='' dir='ltr'>@Ghazal_Center</p>
+                  </div>
+                  <div className='w-full flex justify-between'>
+                     <p className='text-sm'>ایمیل:</p>
+                     <p className=''>ghazal.institution@gmail.com</p>
+                  </div>
                </div>
             </div>
          </div>
