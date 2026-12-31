@@ -48,7 +48,7 @@ export default function TawkChat() {
          onClick={openChat}
          aria-label="باز کردن پشتیبانی آنلاین"
          title="پشتیبانی آنلاین"
-         className="fixed bottom-20 right-5 z-50 flex size-14 items-center justify-center rounded-full font-(family-name:--vazirt) bg-[#551c4b] text-white shadow-xl transition hover:scale-105 hover:bg-[#6b245e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#551c4b]"
+         className="fixed bottom-20 sm:bottom-5 right-5 z-50 flex size-14 items-center justify-center rounded-full font-(family-name:--vazirt) bg-[#551c4b] text-white shadow-xl transition hover:scale-105 hover:bg-[#6b245e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#551c4b]"
       >
          <Headset aria-hidden="true" size={25} />
          <span className="absolute -left-24 top-1/2 -translate-y-1/2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[#551c4b] shadow-md" dir="rtl">
