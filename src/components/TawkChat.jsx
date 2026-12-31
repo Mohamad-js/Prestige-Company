@@ -3,8 +3,10 @@
 import { useEffect, useState } from 'react';
 import { MessageCircle } from 'lucide-react';
 
-const propertyId = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID;
-const widgetId = process.env.NEXT_PUBLIC_TAWK_WIDGET_ID;
+// These IDs are public widget identifiers, so keep fallbacks for deployments
+// where the local .env.local file is not available at build time.
+const propertyId = process.env.NEXT_PUBLIC_TAWK_PROPERTY_ID || '6b36335c949b8743697a46f4';
+const widgetId = process.env.NEXT_PUBLIC_TAWK_WIDGET_ID || '1kb5rh96q';
 
 export default function TawkChat() {
    const [ready, setReady] = useState(false);
