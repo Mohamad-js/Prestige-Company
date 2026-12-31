@@ -153,6 +153,8 @@ export default function GhazalHero() {
                </div>
             </div>
          </div>
+
+
          <style jsx>{`
             .copy-slide-in-next { animation: copy-in-next 800ms cubic-bezier(0.4, 0, 0.2, 1) both; }
             .copy-slide-in-prev { animation: copy-in-prev 800ms cubic-bezier(0.4, 0, 0.2, 1) both; }

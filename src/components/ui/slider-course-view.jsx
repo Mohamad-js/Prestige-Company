@@ -31,11 +31,11 @@ export function SliderCourseView({ initialPage }) {
 
    return (
       <article className="fixed z-10 mx-auto flex h-screen w-full">
-         <aside className="relative hidden sm:block z-30 w-1/5 bg-gray-100 pr-10 pt-26">
+         <aside className="relative hidden sm:block z-30 sm:w-2/6 lg:1/5 bg-gray-100 pr-10 pt-26">
             <SidebarLight key={selectedId} items={courseMenu} className="[--foreground:black] [--muted:rgba(0,0,0,0.12)] [--muted-foreground:rgba(0,0,0,0.72)] [--border:rgba(255,255,255,0.2)]" />
          </aside>
 
-         <div data-course-content data-lenis-prevent className="w-full h-full min-h-0 sm:w-4/5 overflow-y-auto bg-white px-4 pb-24 pt-15 sm:px-10">
+         <div data-course-content data-lenis-prevent className="w-full h-full min-h-0 sm:w-4/6 lg:4/5 overflow-y-auto bg-white px-4 pb-24 pt-15 sm:px-10">
             <div className=''>
                <div className="sticky top-1 sm:top-16 z-50 mb-8 flex justify-end">
                   <CoursesDropdown courses={courseOptions} selectedId={selectedId} onSelect={selectCourse} />
@@ -79,9 +79,38 @@ export function SliderCourseView({ initialPage }) {
                   </section>
                   <section id="registration" className="scroll-mt-28 space-y-5 border-t border-white/20 pt-8 text-black/90">
                      <h2 className="font-(family-name:--vazirb) text-2xl">اطلاعات ثبت‌نام در این دوره</h2>
-                     {courseRegistrationDetails.map((detail) => (
-                        <p key={detail.id} id={detail.id} className="scroll-mt-28">{detail.text}</p>
-                     ))}
+
+                     <div id="class-format" className="scroll-mt-28">
+                        <h3 className="font-bold text-gray-400">نحوه‌ی برگزاری کلاس</h3>
+                        <p className="text-base">
+                           تمام کلاس های مرکز زبان غزل به صورت آنلاین هستن و می تونین از روش های زیر، مشاوره ی تخصصی دریافت کنین و در دوره ی مناسب خودتون شرکت کنین:
+                        </p>
+                        <div className='w-full bg-gray-50 mt-3 rounded-xl flex flex-col py-3 px-5'>
+                           <div className='w-full flex justify-between items-center'>
+                              <p className='text-sm'>مشاوره آنلاین در تلگرام:</p>
+                              <p className='' dir='ltr'>@Ghazal_Center</p>
+                           </div>
+                           <div className='w-full flex justify-between items-center'>
+                              <p className='text-sm'>مشاوره ی پیامکی:</p>
+                              <p className=''>۳۰۰۰۲۱۲۸۰۹۷۰۳۳</p>
+                           </div>
+                           <div className='w-full flex justify-between items-center'>
+                              <p className='text-sm'>ایمیل:</p>
+                              <p className=''>ghazal.institution@gmail.com</p>
+                           </div>
+                        </div>
+                     </div>
+
+                     <div id="class-format" className="scroll-mt-28">
+                        <h3 className="font-bold text-gray-400">روز و ساعت جلسات</h3>
+                        <p className="text-base">
+
+                        </p>
+                     </div>
+
+                     {/*{courseRegistrationDetails.map((detail) => (*/}
+                     {/*   <p key={detail.id} id={detail.id} className="scroll-mt-28">{detail.text}</p>*/}
+                     {/*))}*/}
                   </section>
                </div>
             </div>

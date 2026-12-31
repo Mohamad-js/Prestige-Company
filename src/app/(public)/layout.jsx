@@ -1,6 +1,7 @@
 import SmoothScrolling from "@/components/SmoothScrolling";
 import "./../globals.css";
 import Navbar from "@/components/navbar";
+import TawkChat from "@/components/TawkChat";
 
 export const metadata = {
   title: "Ghazal Center | مرکز زبان غزل",
@@ -15,6 +16,7 @@ export default function RootLayout({ children }) {
    <div>
 
       <Navbar />
+      <TawkChat />
       
       <SmoothScrolling>
          {children}
